@@ -1,0 +1,93 @@
+# ==============================================================================
+# Base Tooling & Task Contract
+# Single source of truth for tool versions & dev/CI tasks. 
+# mise.toml pins runtimes and hook linters and exposes standard tasks for humans, AI agents, and CI
+# Every repository must implement the standard [tasks.*] interface below.
+# Documentation: https://mise.jdx.dev/configuration.html
+# ==============================================================================
+
+
+[tools]
+
+# Universal
+hk = "2.16.0"
+gitleaks = "8.24.0"
+
+# Project runtimes & tools
+# node = "22"
+# python = "3.13"
+# go = "1.24"
+
+[env]
+
+# NODE_ENV = "development"
+# NODE_ENV = { default = "development" }
+# NODE_ENV = { required = "Set NODE_ENV in mise.local.toml or .env" }
+# NODE_ENV = { required = true }
+
+# NODE_VERSION = { value = "{{ tools.node.version }}", tools = true }
+
+# SECRET_TOKEN = { value = "my-secret", redact = true }
+# SECRET_TOKEN = { required = "Provide SECRET_TOKEN", redact = true }
+
+# Env directives: https://mise.jdx.dev/environments/#env-directives
+# _.file = ".env"
+# _.file = [env, { path = ".env.secrets", redact = true }]
+# _.path = ".venv/bin"
+# _.path = ["node_modules/.bin", ".venv/bin"]
+
+# ------------------------------------------------------------------------------
+# Common Developer, AI Agent & CI Interface
+# ------------------------------------------------------------------------------
+
+[tasks.bootstrap]
+description = "Install project-specific dependencies (idempotent)"
+run = "echo 'No project-specific bootstrap configured; skipping.'"
+# TODO: Replace with stack setup, e.g. "pnpm install --frozen-lockfile" or "uv sync --frozen"
+
+[tasks.check]
+description = "Fast read-only lint, format, and secret checks"
+run = "hk check --all"
+
+[tasks."check:full"]
+description = "Full read-only verification gate (includes slow checks/typechecking)"
+run = "hk check --all --slow"
+
+[tasks.fix]
+description = "Auto-fix formatting and safe lint issues locally"
+run = "hk fix"
+
+[tasks."test:watch"]
+description = "Fast TDD Red-Green-Refactor loop (unit tests)"
+run = "echo 'ERROR: Define [tasks.\"test:watch\"] in mise.toml' && exit 1"
+# TODO: Replace with watch command, e.g. "pnpm test -- --watch" or "ptw"
+
+[tasks.test]
+description = "Fast deterministic unit & integration tests (default for devs & AI agents)"
+run = "echo 'ERROR: Define [tasks.test] in mise.toml' && exit 1"
+# TODO: Replace with stack test runner, e.g. "pnpm test" or "pytest"
+
+[tasks."test:acceptance"]
+description = "Full acceptance, contract, and coverage verification (CI gate)"
+run = "mise run test" 
+# TODO: Override with full acceptance/E2E/coverage command
+
+[tasks.build]
+description = "Produce deployable artifact/image"
+run = "echo 'ERROR: Define [tasks.build] in mise.toml' && exit 1"
+# TODO: Replace with build command, e.g. "pnpm run build" or "go build"
+
+[tasks."deploy:preview"]
+description = "Deploy ephemeral PR preview environment for Product Trio review"
+run = "echo 'ERROR: Define [tasks.\"deploy:preview\"] in mise.toml' && exit 1"
+# TODO: Optional preview deployment
+
+[tasks."deploy:prod"]
+description = "Deploy main to production behind feature flags"
+run = "echo 'ERROR: Define [tasks.\"deploy:prod\"] in mise.toml' && exit 1"
+# TODO: Replace with production deployment command
+
+[tasks."test:smoke"]
+description = "Post-deploy synthetic verification against target URL"
+run = "echo 'ERROR: Define [tasks.\"test:smoke\"] in mise.toml' && exit 1"
+# TODO: Verify health/critical path post-deploy

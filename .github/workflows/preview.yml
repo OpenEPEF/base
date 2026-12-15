@@ -1,0 +1,23 @@
+# Ephemeral preview URL for Product Trio review
+
+name: Preview
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    environment:
+      name: preview-pr-${{ github.event.pull_request.number }}
+      # TODO: Set `url: ${{ steps.deploy.outputs.url }}` once wired
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jdx/mise-action@v5
+      - run: mise run bootstrap
+      - id: deploy
+        run: mise run deploy:preview

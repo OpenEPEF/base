@@ -1,0 +1,65 @@
+amends "hk:/Config.pkl"
+import "hk:/Builtins.pkl"
+
+// Git hooks (local fix + CI check + secret scan)
+// Quality Gates & Secret Protection Interface
+// Common Repository Guardrails (<2s on commit, full gate in CI with --slow)
+// Run `hk builtins` to discover built-in formatters/linters for your stack.
+
+min_hk_version = "2.16.0" // Guarantees embedded `hk:` schema & Pkl evaluator support
+default_branch = "main"   // Aligns `--pr` comparisons with Trunk-Based Development
+
+steps {
+  // ----------------------------------------------------------------------------
+  // 1. Universal Baseline (Zero project dependencies; always active)
+  // ----------------------------------------------------------------------------
+  ["hk_validate"] = Builtins.hk_validate
+  ["trailing_whitespace"] = Builtins.trailing_whitespace
+  ["newlines"] = Builtins.newlines
+
+  ["gitleaks"] = (Builtins.gitleaks) {
+    scan = "staged"
+  }
+
+  // ----------------------------------------------------------------------------
+  // 2. Fast Stack Formatters & Linters (<2s on `git commit`)
+  // TODO: Uncomment or add builtins for your project's tech stack
+  // ----------------------------------------------------------------------------
+  // ["prettier"] = Builtins.prettier
+  // ["oxfmt"] = Builtins.oxfmt
+  // ["eslint"] = Builtins.eslint
+  // ["ruff"] = Builtins.ruff
+  // ["shellcheck"] = Builtins.shellcheck
+
+  // ----------------------------------------------------------------------------
+  // 3. Heavy Static Analysis & Architecture Guardrails (`--slow` / CI only)
+  // Excluded from `git commit` to keep local TDD & prototyping frictionless.
+  // ----------------------------------------------------------------------------
+  // ["typecheck"] = (Builtins.tsc) {
+  //   profiles = List("slow")
+  // }
+
+  // Mechanical module-boundary / dependency enforcement (prevents "AI slop")
+  // ["architecture"] = new Step {
+  //   profiles = List("slow")
+  //   check = "mise run check:arch" // Or invoke dependency-cruiser / import-linter / ArchUnit directly
+  // }
+
+  // Example custom step with separate read-only check & auto-fix commands:
+  // ["custom_fmt"] = new Step {
+  //   glob = List("**/*.ext")
+  //   check = "my-tool --check {{files}}"
+  //   fix = "my-tool --write {{files}}"
+  // }
+}
+
+hooks {
+  ["pre-push"] {
+    steps {
+      // Catch secrets added and removed across commit history before pushing
+      ["gitleaks_commits"] = (Builtins.gitleaks) {
+        scan = "commits"
+      }
+    }
+  }
+}

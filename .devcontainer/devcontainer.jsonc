@@ -1,0 +1,29 @@
+// Identical local/cloud env (Codespaces/Docker)
+// Installs mise + runs `mise install && hk install --mise`
+
+{
+  "name": "base",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "remoteUser": "vscode",
+
+  "features": {
+    "ghcr.io/devcontainers-extra/features/mise:1": {}
+  },
+
+  "mounts": [
+    "source=mise-data-volume,target=/home/vscode/.local/share/mise,type=volume"
+  ],
+
+  "postCreateCommand": "mise trust -- --non-interactive && mise install --yes && mise run bootstrap && hk install --mise",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "hverlin.mise-vscode"
+        // TODO: Add project-specific IDE extensions
+      ]
+    }
+  }
+
+  // TODO: Add "forwardPorts" or "dockerComposeFile" if the service needs local DBs/queues
+}

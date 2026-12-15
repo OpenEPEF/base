@@ -40,7 +40,7 @@
 
 One shared domain vocabulary per context (Evans). Replace the example row; add one
 row per context. Terms used in code, issues, and events must match this glossary —
-vague domains produce vague (agent-generated) code at machine speed (§9.3).
+vague domains produce vague (agent-generated) code at machine speed (`FRAMEWORK.md` §9.3).
 
 | Context | Owns (decisions/data) | Ubiquitous-language terms | Must NOT own |
 |---|---|---|---|
@@ -50,7 +50,7 @@ vague domains produce vague (agent-generated) code at machine speed (§9.3).
 ## 4. Service / module contracts
 
 For each module or context, record: its public interface, inputs/outputs, error model,
-and the events it emits (name, key fields, cardinality intent — §10 observability).
+and the events it emits (name, key fields, cardinality intent — `FRAMEWORK.md` §10 observability).
 
 | Module/context | Public interface | Emits (events) | Consumes |
 |---|---|---|---|
@@ -58,30 +58,33 @@ and the events it emits (name, key fields, cardinality intent — §10 observabi
 
 Non-obvious contract guarantees (idempotency, ordering, consistency) belong here,
 not in tribal knowledge. Contract changes that break consumers require an ADR and a
-protected acceptance test (§9.2).
+protected acceptance test (`FRAMEWORK.md` §9.2).
 
 ## 5. Dependency & enforcement rules
 
-- No stack command (`pnpm …`, `pytest …`) outside `mise.toml` task definitions (§5.1).
+- No stack command (`pnpm …`, `pytest …`) outside `mise.toml` task definitions (`FRAMEWORK.md` §5.1).
 - At instantiation, enforce §2 mechanically: add the slow `architecture` step to
   `hk.pkl` (dependency-cruiser / import-linter / ArchUnit or equivalent) and a
   corresponding `check:arch` task in `mise.toml`; keep it in `--slow`/CI only, never
-  on commit (§5.2 — slow-on-commit trains bypassing).
+  on commit (`FRAMEWORK.md` §5.2 — slow-on-commit trains bypassing).
 - Cross-module dependencies require reading this file first; boundary changes require
-  an ADR (§6) *before* the code change, in a separate structural commit from any
-  behaviour change (Beck, §1/§3).
+  an ADR (`FRAMEWORK.md` §6) *before* the code change, in a separate structural
+  commit from any behaviour change (Beck, `FRAMEWORK.md` §1/§3).
 
 ## 6. Feature flags & observability obligations
 
 - Incomplete work ships behind an OpenFeature-compatible flag with a local override
-  for tests/previews; flag state is documented on the delivery slice (§14). The flag
-  provider is chosen at instantiation (§13.5) and recorded as an ADR.
-- Every slice ships its instrumentation (§10): structured, high-cardinality events on
-  critical paths, an SLO tied to the customer outcome, and a green `test:smoke`
-  post-deploy. "Shipped" without this evidence is an anti-pattern (§11).
+  for tests/previews; flag state is documented on the delivery slice
+  (`FRAMEWORK.md` §14). The flag provider is chosen at instantiation
+  (`FRAMEWORK.md` §13.5) and recorded as an ADR.
+- Every slice ships its instrumentation (`FRAMEWORK.md` §10): structured,
+  high-cardinality events on critical paths, an SLO tied to the customer
+  outcome, and a green `test:smoke` post-deploy. "Shipped" without this
+  evidence is an anti-pattern (`FRAMEWORK.md` §11).
 
 ## 7. When an ADR is required
 
 Boundary/context change · fixed-layer change · flag removal · stack or provider
-choice · deliberate debt (must name its repayment plan, §1 Fowler quadrant) ·
-any trade-off in `FRAMEWORK.md` §12 being revisited. See `docs/adr/README.md`.
+choice · deliberate debt (must name its repayment plan, `FRAMEWORK.md` §1 Fowler
+quadrant) · any trade-off in `FRAMEWORK.md` §12 being revisited.
+See `docs/adr/README.md`.

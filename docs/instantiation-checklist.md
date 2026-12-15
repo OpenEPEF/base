@@ -2,10 +2,10 @@
 
 > For the repo **instantiated from** this template. A repo may not be called
 > "CVE-running" until every item below passes **with evidence linked** — not assumed.
-> This template repo ships §C complete and §B done; §A, §D, §E, §F are downstream
+> This template repo ships §B and §C complete; §A, §D, §E, §F are downstream
 > obligations (the `mise.toml` fail-fast stubs are intentional guardrails until §A).
 > Work through the sections in order; record evidence (command output, CI run,
-> `gh api` excerpt, link) in the right-hand column style of your tracker.
+> `gh api` excerpt, or link) against the item in your tracker.
 
 ## A. Adapter — stack wired into the fixed verbs (§13.1, §5)
 

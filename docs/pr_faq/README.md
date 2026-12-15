@@ -24,6 +24,6 @@ inside an already-approved bet do not need a new PR/FAQ.
 
 | # | Bet | Appetite | Status (draft/approved/killed/measured) |
 |---|---|---|---|
-| 0000 | (template — not a bet) | — | — |
+| 0000 | [(template — not a bet)](0000-template.md) | — | — |
 
 _One row per filed PR/FAQ; kill decisions are recorded here and on the OST (§3)._

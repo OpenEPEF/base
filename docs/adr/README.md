@@ -30,6 +30,6 @@ Routine implementation choices that are cheap to reverse do **not** need an ADR.
 
 | # | Title | Status |
 |---|---|---|
-| 0000 | (template — not a decision) | — |
+| 0000 | [(template — not a decision)](0000-template.md) | — |
 
 _Add accepted ADRs above as they land; this table is the only index._

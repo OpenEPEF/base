@@ -1,7 +1,7 @@
 # Empirical Product Engineering eXperience (EPEX)
 
 Empirical Product Engineering eXperience (EPEX) is a Continuous Value Engineering (CVE) framework.
-This repository defines the outline and layout to start a new project with.
+This repository defines the outline and layout for starting a new project.
 
 Tech-agnostic base template designed to act as a common interface across any repository (Node, Python, Go, Rust, polyglot, etc.).
 The core design principle is simple:
@@ -28,7 +28,7 @@ This repo is CVE's reference implementation, not yet a "CVE-running" project. Th
 
 | Path | Purpose |
 |---|---|
-| `FRAMEWORK.md` | CVE doctrine: principles, workflow state machine, rules, DoD (§3, §13, §14) |
+| `FRAMEWORK.md` | CVE doctrine: principles, workflow state machine, rules, Definition of Done (§3, §13, §14) |
 | `AGENTS.md` | Short, binding instructions for humans and agents in *this* repo |
 | `docs/architecture.md` | Module boundaries, bounded contexts, service contracts |
 | `docs/adr/` | Short Architecture Decision Records (+ process/template) |

@@ -14,7 +14,7 @@ Perpetual dual-track board. Recommended fields:
 | `Track` | Single-select | `Discovery` · `Delivery` · `Cooldown` |
 | CVE status | Single-select (or Status) | Board statuses in the mapping table below |
 | `Appetite` | Single-select | `Small Batch ≤2w` · `Big Bet 6w` · `—` |
-| `Outcome KPI` | Text/number | The Stage-1 target metric + baseline→target; set on the pitch (`01-pitch-prfaq`) |
+| `Outcome KPI` | Text/number | The Stage-1 target metric + baseline→target; set on the pitch (`01-pitch-prfaq.yml`) |
 | Pitch / OST | URL/link | Outcome candidate on the OST; PR/FAQ link for major bets |
 
 WIP limits are enforced visually and socially: **finish before starting**
@@ -30,7 +30,7 @@ outcome evidence (§8).
 |---|---|---|
 | `intake` | Inbox | Discovery |
 | `discover` | Shaping / De-risking | Discovery |
-| `shape` | Shaping / De-risking → Ready | Discovery |
+| `shape` | Ready | Discovery |
 | `build` | In Progress (WIP limit) | Delivery |
 | `preview` | In Review / Preview | Delivery |
 | `ship` | Shipped & Measuring | Delivery |
@@ -89,7 +89,7 @@ transitions:
 - **Never** add people mid-bet to "catch up" (Brooks's Law) — re-shape scope instead.
 - "No" early is cheap, "no" late is waste — `killed` is a first-class outcome, recorded on the OST (§3).
 
-## Forge settings this board depends on (verify, don't assume — §13.4)
+## Forge settings this board depends on (verify, don't assume — `FRAMEWORK.md` §13.4)
 
 Status mapping only works if `main` is protected per `FRAMEWORK.md` §7 (PR required,
 status checks incl. `test:acceptance`, squash-only linear history), head branches

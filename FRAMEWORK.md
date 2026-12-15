@@ -7,7 +7,7 @@
 
 ## 0. Purpose, Non-Goals, and Name
 
-- **CVE** is the operating framework. This template repo — *Empirical Product Engineering eXperience (EPEX)* (`README.md:1`) — is CVE's **reference implementation**: a tech-agnostic base whose fixed infrastructure stays nearly identical across projects while a thin adapter layer plugs in each stack (`README.md:5-8`).
+- **CVE** is the operating framework. This template repo — *Empirical Product Engineering eXperience (EPEX)* (`README.md:1`) — is CVE's **reference implementation**: a tech-agnostic base whose fixed infrastructure stays nearly identical across projects while a thin adapter layer plugs in each stack (`README.md:6-11`).
 - **Goal:** continuously convert validated customer problems into measured outcomes, with fast, reversible, observable delivery.
 - **Non-goals:** CVE is not Scrum-with-different-names, not a ticket factory, not Big Up Front Design, and not a licence to skip product validation because "engineering is fast now." AI assistance (§9) makes production of code cheap; it makes *understanding, boundaries, tests, and observability* the scarce assets.
 
@@ -73,7 +73,7 @@ validation, and CI gates. `guard_type: human` = Product Trio decision recorded o
 |---|---|---|---|---|
 | `intake` | Inbox | Discovery | Outcome candidate linked on OST | — |
 | `discover` | Shaping / De-risking | Discovery | Sharp evidenced problem statement + named target outcome KPI + evidence links | stay in `discover`; or → `killed` |
-| `shape` | Shaping / De-risking → Ready | Discovery | PR/FAQ filed; appetite set (≤2w / 6w); Value, Usability, Feasibility, Viability each evidenced or explicitly accepted | → `discover` (re-frame) or reshape in place; or → `killed` |
+| `shape` | Ready | Discovery | PR/FAQ filed; appetite set (≤2w / 6w); Value, Usability, Feasibility, Viability each evidenced or explicitly accepted | → `discover` (re-frame) or reshape in place; or → `killed` |
 | `build` | In Progress (WIP limit) | Delivery | Slice merged behind flag via short-lived branch; deterministic tests added | stay in `build` |
 | `preview` | In Review / Preview | Delivery | Trio Value/Usability review passed **and** `mise run check:full && mise run test` green (§14) | → `build` |
 | `ship` | Shipped & Measuring | Delivery | Deployed to `production` Environment; `test:smoke` green | → `build` (revert slice) |
@@ -128,13 +128,13 @@ transitions:
 1. **Working Backwards PR/FAQ** (Amazon practice): one-page future press release in customer language + FAQ on customer/internal/operational risk. File approved major-bet PR/FAQs under `docs/pr_faq/`. If the press release cannot say why a customer cares, rework or kill.
 2. **Appetite over estimates** (Shape Up): leadership + trio set *time* as the fixed constraint — **Small Batch ≤2 weeks** or **Big Bet 6 weeks**. Scope is shaped to fit; when appetite expires, the bet stops or is explicitly re-shaped — it does not silently extend. *Shaping must include the tech lead; PM-only shaping hides feasibility blind spots.*
 3. **De-risk Cagan's four risks** with the cheapest probes that can falsify them: **Value** (fake-door/landing probe), **Usability** (prototype), **Feasibility** (spike/timebox), **Viability** (legal, economics, security review).
-- **Artifacts:** Issue from `.github/ISSUE_TEMPLATE/01-pitch-prfaq.yml` (problem/JTBD, PR/FAQ link, appetite, four-risks checklist) and `02-assumption-test.yml` per probe. **Exit criteria:** all four risks evidenced or explicitly accepted with rationale; appetite and outcome KPI recorded on the issue/Project fields (`Track`, `Appetite`, `Outcome KPI`).
+- **Artefacts:** Issue from `.github/ISSUE_TEMPLATE/01-pitch-prfaq.yml` (problem/JTBD, PR/FAQ link, appetite, four-risks checklist) and `02-assumption-test.yml` per probe. **Exit criteria:** all four risks evidenced or explicitly accepted with rationale; appetite and outcome KPI recorded on the issue/Project fields (`Track`, `Appetite`, `Outcome KPI`).
 
 ### Stage 3 — Lean Execution & Engineering Discipline
 *Goal: flow + focus + architectural integrity, without process theatre.*
 - **Flow:** Kanban visualisation with hard WIP limits (default ≈1–2 active items per 2 engineers) inside fixed appetite cycles; **Cooldown** periods between cycles for debt, bugs, and architectural tidyings (Beck: structural change separated from behaviour).
 - **Trunk-Based Development:** short-lived branches (<1–2 days), merged to `main` daily, incomplete work hidden behind feature flags (§7). Long-lived branches are merge debt and are prohibited.
-- **TDD/test automation:** deterministic unit, integration, contract, and acceptance tests; watch-mode loop (`mise run test:watch`) for tight Red–Green–Refactor. Every behaviour change requires a deterministic automated test (`AGENTS.md:17`) — Dijkstra: tests evidence bugs, they never prove absence, so design/probe/observe accordingly.
+- **TDD/test automation:** deterministic unit, integration, contract, and acceptance tests; watch-mode loop (`mise run test:watch`) for tight Red–Green–Refactor. Every behaviour change requires a deterministic automated test (`AGENTS.md:21`) — Dijkstra: tests evidence bugs, they never prove absence, so design/probe/observe accordingly.
 - **Design discipline:** Parnas information hiding, Ousterhout deep modules, Evans bounded contexts, Fowler refactoring in small steps. Cross-module dependencies require reading `docs/architecture.md` first (`AGENTS.md:11`); boundary changes require an ADR (§6).
 - **Pairing/mobbing:** selectively, on high-risk architecture, hard bugs, and onboarding — valuable, not dogmatic.
 - **Exit criteria per slice:** §14 Definition of Done.
@@ -164,7 +164,7 @@ CVE's rule — *make the right behaviour automatic and the wrong behaviour hard*
 | Evidence | CI workflows + DORA/outcome instrumentation | Did it pass, ship, and work — provably? |
 
 ### 5.1 `mise` — the task & toolchain contract
-`mise` pins runtimes/tools/env (`[tools]`, `[env]`) and exposes the standard verbs. Every repo built from this base exposes the *identical* contract (`README.md:8`), so a human, an AI agent, a devcontainer, or CI never needs to know the underlying stack:
+`mise` pins runtimes/tools/env (`[tools]`, `[env]`) and exposes the standard verbs. Every repo built from this base exposes the *identical* contract (`README.md:11`), so a human, an AI agent, a devcontainer, or CI never needs to know the underlying stack:
 
 | Verb | Meaning | Template reality |
 |---|---|---|
@@ -174,7 +174,7 @@ CVE's rule — *make the right behaviour automatic and the wrong behaviour hard*
 | `mise run fix` | Auto-fix formatting/safe lints **locally** (`hk fix`) | Mutation is a local act; CI never "fixes" |
 | `mise run test` / `test:watch` | Deterministic tests / TDD watch loop | **Fail-fast stubs** in the template (`mise.toml:62-69`) — intentionally exit 1 until the adapter defines them |
 | `mise run test:acceptance` | Full acceptance/contract/coverage (CI gate) | Defaults to `test`; projects override (`mise.toml:70-73`) |
-| `mise run build`, `deploy:preview`, `deploy:prod`, `test:smoke` | Artifact, ephemeral preview, production, post-deploy synthetic check | Fail-fast stubs until defined (`mise.toml:75-93`) |
+| `mise run build`, `deploy:preview`, `deploy:prod`, `test:smoke` | Artefact, ephemeral preview, production, post-deploy synthetic check | Fail-fast stubs until defined (`mise.toml:75-93`) |
 
 **Rules:** (1) Stack commands (`pnpm …`, `pytest …`) belong *inside* task definitions, never in docs/CI/agent instructions. (2) A stub that exits 1 is a guardrail, not a bug: **a repo whose `test`/`build` tasks are still stubs is not ready for real delivery** (§13). (3) Tool versions are pinned in `mise.toml` (`hk 2.16.0`, `gitleaks 8.24.0` today) — "works on my machine" is accidental complexity CVE refuses to pay for. (4) This is *Agent Experience* as much as DevEx: fast, predictable, stack-hidden verbs let agents orchestrate work without probing package managers (see §9). Brooks: `mise` removes accidental friction so teams can spend cognition on essential complexity.
 
@@ -210,36 +210,70 @@ my-service/
 └── src/ & tests/                       # loosely coupled modules; deterministic tests
 ```
 
-- **Fixed infrastructure** (rarely touched per project): devcontainer, `AGENTS.md`, CI workflows. **Adapter layer** (per project): `mise.toml` stack sections, `hk.pkl` stack steps (`README.md:6-7`). Changing the fixed layer changes CVE itself — do it via ADR, in the template, not per-repo drift.
+- **Fixed infrastructure** (rarely touched per project): devcontainer, `AGENTS.md`, CI workflows. **Adapter layer** (per project): `mise.toml` stack sections, `hk.pkl` stack steps (`README.md:9-10`). Changing the fixed layer changes CVE itself — do it via ADR, in the template, not per-repo drift.
 - **`AGENTS.md` is progressive disclosure, not a manual:** commands, boundaries, guardrails; everything else by link to `docs/`. Tool-specific rule files (`.cursorrules` etc.) that duplicate it are prohibited — they drift.
 - **Template status (honest inventory):** `docs/architecture.md`, `docs/adr/` (process + template), `docs/pr_faq/` (process + template), the three issue templates, `pull_request_template.md`, `CODEOWNERS`, `dependabot.yml`, the OST/workflow/instantiation docs, and `README.md`'s opinionated choices are complete *generic* artefacts for instantiation. What remains downstream is the stack adapter (`mise.toml`/`hk.pkl` stubs, §5.1), forge settings, and product wiring (§13.1, §13.4–13.5) — obligations to complete at instantiation, tracked in `docs/instantiation-checklist.md`. The `deploy:prod` task name is canonical and already reconciled with `cd-production.yml` in this template; verify it stays reconciled downstream (§13.2).
-- Feature flags (OpenFeature-compatible provider of choice) with local override for tests/previews: incomplete work lives behind flags in production-invisible states; flag *removal* requires a PR linked to an ADR (`AGENTS.md:18`).
+- Feature flags (OpenFeature-compatible provider of choice) with local override for tests/previews: incomplete work lives behind flags in production-invisible states; flag *removal* requires a PR linked to an ADR (`AGENTS.md:22`).
 
 ## 7. Git & GitHub Operating Rules (Trunk-Based Development)
 
-1. `main` is the single protected, always-deployable trunk. Branches live hours to <1–2 days; enable *automatically delete head branches*.
-2. Ruleset on `main`: block force-push/deletion; require PR; require status checks (up-to-date); **linear history, squash-merge only** — one PR = one atomic, revertible commit.
-3. **Merge Queue** (once merge volume warrants it): speculative trains `main+A`, `main+A+B` tested via the `merge_group` trigger in `ci.yml:6`; authors click "merge when ready" instead of manually rebasing. Trade-off: small queue latency buys a permanently green trunk. Review stays lightweight (typically one approval; auto-approve only trivial dep/doc bumps) — reviews must not become the queue bottleneck; automation catches what humans would rubber-stamp.
-4. **Discovery/spike branches never merge to `main`** — enforced in CI (`ci.yml:16-20`): spikes `spike/*`/`discovery/*` produce evidence, then are re-implemented cleanly as flagged delivery slices. Throwaway learning must not become production archaeology.
-5. **Preview per PR:** `preview.yml` deploys an ephemeral URL via `mise run deploy:preview` for trio Value/Usability review before merge.
-6. **Production via named Environment:** `cd-production.yml` triggers on `push: main` into GitHub Environment `production` (never cancel an in-flight deploy), running `build → deploy → test:smoke`. The named Environment is also the DORA measurement anchor (§10) — counting green CI runs as deployments is prohibited self-deception.
+### 7.1 `main` is the single protected, always-deployable trunk
+
+Branches live hours to <1–2 days; enable *automatically delete head branches*.
+
+### 7.2 Ruleset on `main`
+
+Block force-push/deletion; require PR; require status checks (up-to-date); **linear history, squash-merge only** — one PR = one atomic, revertible commit.
+
+### 7.3 Merge Queue (once merge volume warrants it)
+
+Speculative trains `main+A`, `main+A+B` tested via the `merge_group` trigger in `ci.yml:6`; authors click "merge when ready" instead of manually rebasing. Trade-off: small queue latency buys a permanently green trunk. Review stays lightweight (typically one approval; auto-approve only trivial dep/doc bumps) — reviews must not become the queue bottleneck; automation catches what humans would rubber-stamp.
+
+### 7.4 Discovery/spike branches never merge to `main`
+
+Enforced in CI (`ci.yml:16-20`): spikes `spike/*`/`discovery/*` produce evidence, then are re-implemented cleanly as flagged delivery slices. Throwaway learning must not become production archaeology.
+
+### 7.5 Preview per PR
+
+`preview.yml` deploys an ephemeral URL via `mise run deploy:preview` for trio Value/Usability review before merge.
+
+### 7.6 Production via named Environment
+
+`cd-production.yml` triggers on `push: main` into GitHub Environment `production` (never cancel an in-flight deploy), running `build → deploy → test:smoke`. The named Environment is also the DORA measurement anchor (§10) — counting green CI runs as deployments is prohibited self-deception.
 
 ## 8. Flow Governance & Cadence
 
 - **Perpetual dual-track board** (GitHub Projects v2 or equivalent): `Track ∈ {Discovery, Delivery, Cooldown}`, `Status: Inbox → Shaping/De-risking → Ready → In Progress (WIP!) → In Review/Preview → Shipped & Measuring`, plus `Appetite` and `Outcome KPI` fields. WIP limits are enforced visually and socially: finish before starting.
 - **Cadence:** weekly discovery interviews/probes; appetite cycles (≤2w small / 6w bet) followed by Cooldown; shaping sessions always trio-complete. No velocity/story-point reporting — CVE replaces estimation theatre with appetite + outcome evidence.
-- **Escalation rules:** appetite exhausted → stop/reshape/re-bet by explicit decision; four-risks unresolved → no delivery build; boundary/flag-removal change → ADR first; ambiguous requirements → surface assumptions before coding (`AGENTS.md:19`). Adding people mid-bet to "catch up" violates Brooks's Law — re-shape scope instead.
+- **Escalation rules:** appetite exhausted → stop/reshape/re-bet by explicit decision; four-risks unresolved → no delivery build; boundary/flag-removal change → ADR first; ambiguous requirements → surface assumptions before coding (`AGENTS.md:23`). Adding people mid-bet to "catch up" violates Brooks's Law — re-shape scope instead.
 
 ## 9. AI-Assisted Development Guardrails (2025–2026 Adaptation)
 
-AI amplifies the system it enters: where validation is weak, throughput becomes review overload, instability, and rework (the pattern behind falling elite-team shares despite near-universal AI adoption in Google's 2025 DORA reporting, as summarised in the prior `FRAMEWORK.md`). CVE therefore governs AI, not merely permits it:
+AI amplifies the system it enters: where validation is weak, throughput becomes review overload, instability, and rework (the pattern behind falling elite-team shares despite near-universal AI adoption in Google's 2025 DORA reporting, as summarised in the prior `FRAMEWORK.md`). CVE therefore governs AI, not merely permits it.
 
-1. **Repo rules are the contract:** `AGENTS.md` + `docs/architecture.md` + ADRs bound every agent, human or model. Surgical changes only; no drive-by refactors (`AGENTS.md:16`).
-2. **Tests are the human–AI contract — and must not be self-issued.** When agents write both implementation and unit tests, passing tests prove only self-consistency. Keep customer-level **acceptance tests/contract data protected** (human-curated, changed only via reviewed PRs), and run them as the CI gate (`test:acceptance`). Implementation agents do not get unilateral write access to the acceptance suite that judges them.
-3. **Boundaries before prompts:** Evans bounded contexts + ubiquitous language, Parnas information hiding, and `hk` architecture steps are the guardrails that keep generated code complect-free (Hickey). Vague domains get vague code at machine speed.
-4. **Automated gates over heroic review:** `mise run check:full && mise run test` is the finish line (`AGENTS.md:8`); human review judges intent, risk, and evidence — not formatting or edge cases a gate can catch.
-5. **Engineers as orchestrators:** the human role shifts to framing problems, curating contracts/boundaries, reviewing previews, and owning production outcomes. DevEx/Agent Experience (fast `test:watch`, stable verbs, modular code) is now a competitive capability — invest in it during Cooldown.
-6. **Observability is the durable asset** (Majors et al.): when code is cheap and disposable, tests, specs, SLOs, and high-cardinality telemetry are what remain valuable. Every slice ships its instrumentation (§10).
+### 9.1 Repo rules are the contract
+
+`AGENTS.md` + `docs/architecture.md` + ADRs bound every agent, human or model. Surgical changes only; no drive-by refactors (`AGENTS.md:20`).
+
+### 9.2 Tests are the human–AI contract — and must not be self-issued
+
+When agents write both implementation and unit tests, passing tests prove only self-consistency. Keep customer-level **acceptance tests/contract data protected** (human-curated, changed only via reviewed PRs), and run them as the CI gate (`test:acceptance`). Implementation agents do not get unilateral write access to the acceptance suite that judges them.
+
+### 9.3 Boundaries before prompts
+
+Evans bounded contexts + ubiquitous language, Parnas information hiding, and `hk` architecture steps are the guardrails that keep generated code complect-free (Hickey). Vague domains get vague code at machine speed.
+
+### 9.4 Automated gates over heroic review
+
+`mise run check:full && mise run test` is the finish line (`AGENTS.md:8`); human review judges intent, risk, and evidence — not formatting or edge cases a gate can catch.
+
+### 9.5 Engineers as orchestrators
+
+The human role shifts to framing problems, curating contracts/boundaries, reviewing previews, and owning production outcomes. DevEx/Agent Experience (fast `test:watch`, stable verbs, modular code) is now a competitive capability — invest in it during Cooldown.
+
+### 9.6 Observability is the durable asset (Majors et al.)
+
+When code is cheap and disposable, tests, specs, SLOs, and high-cardinality telemetry are what remain valuable. Every slice ships its instrumentation (§10).
 
 ## 10. Measurement: Delivery Health, Outcomes, Observability
 
@@ -253,7 +287,7 @@ Never report lines of code, story points, velocity rigging, or AI token usage. R
 | Failed Deployment Recovery Time | Failure → restored service | <1 hour |
 | Rework Rate *(CVE-tracked fifth signal)* | Unplanned fixes for production issues | Trending down; investigate spikes as learning failures |
 
-Plus, mandatorily: **(a)** the bet's outcome KPI vs. OST prediction; **(b)** observability evidence — structured high-cardinality events on critical paths, SLOs tied to customer outcomes, smoke test (`test:smoke`) green post-deploy. GitHub does not compute DORA natively: derive frequency/lead-time from the `production` Environment/Deployments API, and wire incident/rollback records (linked SHA) back to the deployment log for failure/recovery/rework. A team that ships fast while outcomes flatline is optimising output, not value — re-enter Stage 1.
+Plus, mandatory: **(a)** the bet's outcome KPI vs. OST prediction; **(b)** observability evidence — structured high-cardinality events on critical paths, SLOs tied to customer outcomes, smoke test (`test:smoke`) green post-deploy. GitHub does not compute DORA natively: derive frequency/lead-time from the `production` Environment/Deployments API, and wire incident/rollback records (linked SHA) back to the deployment log for failure/recovery/rework. A team that ships fast while outcomes flatline is optimising output, not value — re-enter Stage 1.
 
 ## 11. Anti-Pattern Catalogue (Name It, Then Refuse It)
 
@@ -265,13 +299,31 @@ Appetite fixed / scope variable trades estimate accuracy for learning speed and 
 
 ## 13. Instantiation Checklist: From Template to Serious Development Work
 
-A repo may not be called "CVE-running" until **Gate 0** passes:
-1. **Adapter:** pin stack tools in `mise.toml [tools]`; define real `bootstrap`, `test`, `test:watch`, `test:acceptance`, `build` (no fail-fast stubs remain on the delivery path); add stack steps/profiles to `hk.pkl` (fast formatters/linters; slow typecheck/architecture step).
-2. **Naming reconciliation:** standardise the production task name (`deploy:prod` in `mise.toml` is canonical) across `mise.toml`, `cd-production.yml`, and docs.
-3. **Boundaries:** complete `docs/architecture.md` (2–4 module-boundary rules minimum), resolve the `AGENTS.md` TODO, seed `docs/adr/` process, fill issue/PR templates beyond their stub comments, finish `README.md` opinionated choices.
-4. **Forge settings (outside repo — verify, don't assume):** `main` Ruleset per §7, auto-delete branches, Merge Queue if volume warrants, `production` Environment + preview wiring, CODEOWNERS, Dependabot.
-5. **Product wiring:** name the trio, outcome KPI, OST location, flag provider + local override, preview provider, SLO/dashboard + incident-linking for DORA §10.
-6. **First bet:** one pitch/PR-FAQ through Stages 1–2 before any delivery slice is marked Ready.
+A repo may not be called "CVE-running" until **Gate 0** passes.
+
+### 13.1 Adapter
+
+Pin stack tools in `mise.toml [tools]`; define real `bootstrap`, `test`, `test:watch`, `test:acceptance`, `build` (no fail-fast stubs remain on the delivery path); add stack steps/profiles to `hk.pkl` (fast formatters/linters; slow typecheck/architecture step).
+
+### 13.2 Naming reconciliation
+
+Standardise the production task name (`deploy:prod` in `mise.toml` is canonical) across `mise.toml`, `cd-production.yml`, and docs.
+
+### 13.3 Boundaries
+
+Complete `docs/architecture.md` (2–4 module-boundary rules minimum), resolve the `AGENTS.md` TODO, seed `docs/adr/` process, fill issue/PR templates beyond their stub comments, finish `README.md` opinionated choices.
+
+### 13.4 Forge settings (outside repo — verify, don't assume)
+
+`main` Ruleset per §7, auto-delete branches, Merge Queue if volume warrants, `production` Environment + preview wiring, CODEOWNERS, Dependabot.
+
+### 13.5 Product wiring
+
+Name the trio, outcome KPI, OST location, flag provider + local override, preview provider, SLO/dashboard + incident-linking for DORA §10.
+
+### 13.6 First bet
+
+One pitch/PR-FAQ through Stages 1–2 before any delivery slice is marked Ready.
 
 ## 14. Definitions of Done
 

@@ -168,7 +168,7 @@ CVE's rule — *make the right behaviour automatic and the wrong behaviour hard*
 
 | Verb | Meaning | Template reality |
 |---|---|---|
-| `mise install && mise run bootstrap` | Pin tools, then idempotently install project deps | Devcontainer `postCreateCommand` runs exactly this + `hk install --mise` (`.devcontainer/devcontainer.jsonc:17`) |
+| `mise install && mise run bootstrap` | Pin tools, then idempotently install project deps | Devcontainer `postCreateCommand` runs exactly this + `hk install --global --mise` (global hooks live in the container's `~/.gitconfig`, avoiding writes to a bind-mounted `.git/` that may be read-only under rootless user namespaces; `.devcontainer/devcontainer.json`) |
 | `mise run check` | Fast **read-only** lint/format/secrets (`hk check --all`) | Always-on universal baseline in `hk.pkl:16-22` |
 | `mise run check:full` | Full gate incl. slow/type/architecture checks (`hk check --all --slow`) | The pre-finish gate with tests (`AGENTS.md:8`) |
 | `mise run fix` | Auto-fix formatting/safe lints **locally** (`hk fix`) | Mutation is a local act; CI never "fixes" |
@@ -186,13 +186,13 @@ CVE's rule — *make the right behaviour automatic and the wrong behaviour hard*
 - **Check vs. fix separation mirrors test discipline:** `check` is read-only evidence; `fix` is a deliberate local mutation the author then re-verifies. CI runs check-mode only — a pipeline that auto-fixes is hiding diffs from reviewers.
 
 ### 5.3 Environment parity
-`.devcontainer/devcontainer.jsonc` installs `mise`, runs bootstrap, and installs `hk` hooks identically locally and in Codespaces/CI, so the trio (including PM/designer spinning up a branch for a preview) gets a working environment in minutes with zero drift.
+`.devcontainer/devcontainer.json` installs `mise`, runs bootstrap, and installs `hk` hooks identically locally and in Codespaces/CI, so the trio (including PM/designer spinning up a branch for a preview) gets a working environment in minutes with zero drift.
 
 ## 6. Repository as System of Record
 
 ```text
 my-service/
-├── .devcontainer/devcontainer.jsonc   # fixed: mise + bootstrap + hk install
+├── .devcontainer/devcontainer.json   # fixed: mise + bootstrap + hk install
 ├── .github/
 │   ├── ISSUE_TEMPLATE/                 # 01 pitch/PR-FAQ · 02 assumption-test · 03 delivery-slice
 │   ├── pull_request_template.md        # evidence links + rollback note
@@ -212,7 +212,7 @@ my-service/
 
 - **Fixed infrastructure** (rarely touched per project): devcontainer, `AGENTS.md`, CI workflows. **Adapter layer** (per project): `mise.toml` stack sections, `hk.pkl` stack steps (`README.md:6-7`). Changing the fixed layer changes CVE itself — do it via ADR, in the template, not per-repo drift.
 - **`AGENTS.md` is progressive disclosure, not a manual:** commands, boundaries, guardrails; everything else by link to `docs/`. Tool-specific rule files (`.cursorrules` etc.) that duplicate it are prohibited — they drift.
-- **Known template gaps (honest inventory):** `docs/architecture.md`, `docs/adr/adr.md`, `docs/pr_faq/pr_faq.md`, the three issue templates, and `pull_request_template.md` currently contain only headings/comments, and `README.md`'s "opinionated choices" list is unfinished. They are *obligations to complete at instantiation* (§13), not finished artefacts. Also reconcile the `deploy:prod` task name with `cd-production.yml` (see §13) before first deploy.
+- **Template status (honest inventory):** `docs/architecture.md`, `docs/adr/` (process + template), `docs/pr_faq/` (process + template), the three issue templates, `pull_request_template.md`, `CODEOWNERS`, `dependabot.yml`, the OST/workflow/instantiation docs, and `README.md`'s opinionated choices are complete *generic* artefacts for instantiation. What remains downstream is the stack adapter (`mise.toml`/`hk.pkl` stubs, §5.1), forge settings, and product wiring (§13.1, §13.4–13.5) — obligations to complete at instantiation, tracked in `docs/instantiation-checklist.md`. The `deploy:prod` task name is canonical and already reconciled with `cd-production.yml` in this template; verify it stays reconciled downstream (§13.2).
 - Feature flags (OpenFeature-compatible provider of choice) with local override for tests/previews: incomplete work lives behind flags in production-invisible states; flag *removal* requires a PR linked to an ADR (`AGENTS.md:18`).
 
 ## 7. Git & GitHub Operating Rules (Trunk-Based Development)

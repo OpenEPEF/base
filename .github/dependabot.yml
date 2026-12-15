@@ -1,1 +1,27 @@
-# Automated dependency hygiene
+# Automated dependency hygiene (FRAMEWORK.md §6).
+#
+# Adaptation is intentional in the fixed layer: this file only pins `github-actions`
+# today. At instantiation (adapter step, FRAMEWORK.md §13.1), add the ecosystems that
+# match the stack chosen in mise.toml — do NOT add speculative ecosystems, or
+# Dependabot opens no-op/erroring update jobs. Examples to uncomment/adapt:
+#
+#   - package-ecosystem: "npm"   # Node (directory: "/")
+#   - package-ecosystem: "pip"   # Python (directory: "/")
+#   - package-ecosystem: "gomod" # Go (directory: "/")
+#   - package-ecosystem: "cargo" # Rust (directory: "/")
+#   - package-ecosystem: "docker" / "devcontainers" # only if images are used
+#
+# Dependency bumps follow §7.3: trivial dep bumps may auto-approve; anything
+# touching mise.toml [tools] pins must re-run `mise install` + bootstrap.
+
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    groups:
+      github-actions:
+        patterns:
+          - "*"

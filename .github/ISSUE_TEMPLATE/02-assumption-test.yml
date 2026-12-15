@@ -1,1 +1,92 @@
-# Discovery spike / prototype task
+name: "02 · Assumption test (discovery probe)"
+description: "Cheapest falsifying probe for one of the four risks — spike/prototype evidence, never production code (FRAMEWORK.md §3 Stage 2, §7.4)."
+title: "Assumption test: <risk> — <hypothesis short name>"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **CVE Stage 1–2 probe.** Run on a `spike/*` or `discovery/*` branch (or as a
+        throwaway prototype): such branches **never merge to `main`** (§7.4, enforced
+        in `ci.yml`). The deliverable is *evidence*; delivery slices re-implement
+        cleanly behind a feature flag on short-lived branches.
+  - type: input
+    id: linked-pitch
+    attributes:
+      label: Linked pitch / OST opportunity
+      description: The `01-pitch-prfaq` issue (or OST node) this probe de-risks.
+      placeholder: "#123"
+    validations:
+      required: true
+  - type: dropdown
+    id: risk-type
+    attributes:
+      label: Risk under test (Cagan's four, §3)
+      options:
+        - "Value — customers want it"
+        - "Usability — customers can use it"
+        - "Feasibility — we can build it"
+        - "Viability — legal / economics / security"
+    validations:
+      required: true
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: Falsifiable hypothesis
+      description: "`If <change/offer>, then <audience> will <measurable behaviour>` — stated so evidence could prove it wrong."
+    validations:
+      required: true
+  - type: dropdown
+    id: probe-type
+    attributes:
+      label: Cheapest probe that can falsify it
+      options:
+        - "Fake-door / landing-page probe (Value)"
+        - "Prototype / usability test (Usability)"
+        - "Spike / timebox (Feasibility)"
+        - "Legal, economics, or security review (Viability)"
+        - "Interview / field observation (JTBD evidence)"
+        - "Other (justify in Probe method)"
+    validations:
+      required: true
+  - type: input
+    id: timebox
+    attributes:
+      label: Timebox
+      description: "Hours/days box. The probe stops at the box — scope bends, appetite does not silently extend (§3 Stage 2)."
+      placeholder: "e.g. 2 days"
+    validations:
+      required: true
+  - type: textarea
+    id: method
+    attributes:
+      label: Probe method
+      description: Exactly what will be built/shown/asked, to whom, and how results are captured.
+    validations:
+      required: true
+  - type: input
+    id: decision-rule
+    attributes:
+      label: Pre-committed decision rule
+      description: "Metric + threshold + deadline decided BEFORE running: proceed / reshape / kill. Do not move goalposts after seeing results."
+      placeholder: "e.g. ≥30% of 50 targeted users click through by Fri → proceed; <10% → kill"
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Result & evidence (fill in after the probe)
+      description: "What happened, numbers/quotes, links to raw evidence (branch, prototype URL, notes). Raw data, not just the verdict."
+  - type: dropdown
+    id: decision
+    attributes:
+      label: Decision (fill in after the probe)
+      options:
+        - "Proceed — evidence supports the bet"
+        - "Reshape — re-scope within appetite and re-probe"
+        - "Kill — record rationale on OST/pitch"
+        - "Inconclusive — iterate discovery (stays in `discover`, §3)"
+  - type: textarea
+    id: learnings
+    attributes:
+      label: Learnings written back
+      description: "What changed on the OST / PR-FAQ / pitch as a result. Unrecorded learning is lost learning (§3 Stage 1, §14)."

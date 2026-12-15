@@ -1,1 +1,36 @@
-# Domain stewardship (non-blocking where possible)
+# CODEOWNERS — domain stewardship (FRAMEWORK.md §6: keep reviews non-blocking)
+#
+# How to use / maintain this file:
+#   - One rule per line: <path pattern>  <owner> [<owner> ...]
+#   - Owners must be GitHub users (@username) or teams (@org/team) with repo read access.
+#   - Later rules override earlier ones for matching paths; more specific paths win.
+#   - CODEOWNERS only *requests* review. It blocks merges only if branch protection /
+#     rulesets require code-owner review — CVE intent is lightweight review (§7.3),
+#     so do not enable "require code owner review" without an ADR.
+#   - At instantiation: replace @developer placeholders below with the accountable
+#     trio / stream-aligned team per area, and add one ownership line per bounded
+#     context in docs/architecture.md (e.g. "/src/billing/  @org/billing-team").
+#   - Protected acceptance tests (§9.2): the acceptance suite that judges agent-written
+#     code must be owned by humans, not by implementation agents. Uncomment/adjust
+#     the acceptance line below once the stack adapter defines that path.
+
+# Fixed infrastructure (FRAMEWORK.md §6) — changes belong in the template, via ADR
+/.github/workflows/        @developer
+/.devcontainer/            @developer
+/AGENTS.md                  @developer
+/FRAMEWORK.md               @developer
+
+# Automation substrate — the mise/hk contract every repo inherits (§5)
+# These files are part-fixed, part-adapter; review stack-section changes per project.
+/mise.toml                  @developer
+/hk.pkl                     @developer
+
+# Boundaries & irreversible decisions (§6)
+# At instantiation, add the tech lead / architect per bounded context.
+/docs/architecture.md       @developer
+/docs/adr/                  @developer
+/docs/workflow.md           @developer
+
+# Protected acceptance suite (§9.2) — human-curated; changed only via reviewed PRs.
+# Path is a placeholder until the instantiation adapter defines the suite location.
+# /tests/acceptance/        @developer

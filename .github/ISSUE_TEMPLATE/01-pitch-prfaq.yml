@@ -1,1 +1,103 @@
-# Problem, PR/FAQ, Appetite, 4 Risks
+name: "01 · Pitch / PR-FAQ (Stage 1–2 bet)"
+description: "Outcome candidate → evidenced problem → shaped bet with PR/FAQ, appetite, and four-risks evidence (FRAMEWORK.md §3)."
+title: "Pitch: <outcome candidate>"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **CVE Stage 1→2.** No delivery slice may be marked Ready from a pitch that
+        has not passed the guards below (§3 exit criteria). Shaping is done by the
+        Product Trio together — never PM-only. Board fields to set: `Track`,
+        `Appetite`, `Outcome KPI`, CVE state (see `docs/workflow.md`).
+  - type: input
+    id: ost-outcome
+    attributes:
+      label: Outcome candidate (Opportunity Solution Tree)
+      description: Link to the outcome on the OST (`docs/discovery/opportunity-solution-tree.md` by default). One pitch funds one measurable outcome.
+      placeholder: "https://…/opportunity-solution-tree.md#outcome-…"
+    validations:
+      required: true
+  - type: textarea
+    id: problem-evidence
+    attributes:
+      label: "Stage 1 — Sharp, evidenced problem statement (JTBD)"
+      description: |
+        Whose progress, in what workflow, with what friction — from interviews/probes,
+        not feature requests. Link evidence (notes, transcripts, probes). No solution
+        selection yet: "the problem you start with is almost never the real problem" (§3 Stage 1).
+    validations:
+      required: true
+  - type: input
+    id: outcome-kpi
+    attributes:
+      label: Target outcome KPI
+      description: "Metric, current baseline, target value, and by-when. This is the number Stage 4 (`measure`) is judged against."
+      placeholder: "e.g. weekly activation 18% → 25% within one appetite after ship"
+    validations:
+      required: true
+  - type: textarea
+    id: prfaq
+    attributes:
+      label: PR/FAQ (approved major bets)
+      description: |
+        Link the 1-page PR/FAQ under `docs/pr_faq/` (Big Bets, boundary-crossing, or
+        new-capability bets). Required before `shape → build` (§3). If the press
+        release cannot say why a customer cares, rework or kill.
+  - type: dropdown
+    id: appetite
+    attributes:
+      label: Appetite (time is the fixed constraint — never estimates)
+      options:
+        - "Small Batch — ≤2 weeks"
+        - "Big Bet — 6 weeks"
+        - "Not yet set — still shaping"
+    validations:
+      required: true
+  - type: dropdown
+    id: track
+    attributes:
+      label: Track (board field)
+      options:
+        - "Discovery"
+        - "Delivery"
+        - "Cooldown"
+    validations:
+      required: true
+  - type: checkboxes
+    id: four-risks
+    attributes:
+      label: Four risks — each evidenced by a probe (link a `02-assumption-test` issue) or explicitly accepted with rationale below
+      options:
+        - label: "Value — customers want it (fake-door/landing probe)"
+        - label: "Usability — customers can use it (prototype)"
+        - label: "Feasibility — we can build it (spike/timebox)"
+        - label: "Viability — legal, economics, security reviewed"
+  - type: textarea
+    id: risks-evidence
+    attributes:
+      label: Four-risks evidence / accepted rationale
+      description: Probe links + verdicts, or the explicit rationale for accepting a risk unevidenced.
+  - type: textarea
+    id: wardley-larson
+    attributes:
+      label: "Strategy checks (FRAMEWORK.md §4 — written on the pitch)"
+      description: |
+        Wardley: Genesis/Custom (build a differentiator) vs Product (buy/configure)
+        vs Commodity/Utility (consume)? Building commodities burns appetite.
+        Larson kernel: Diagnosis → Guiding Policies (trade-off rule applied) →
+        Coherent Actions (next funded step). One page or it isn't strategy yet.
+    validations:
+      required: true
+  - type: textarea
+    id: assumptions-kill
+    attributes:
+      label: Open assumptions & kill criteria
+      description: What evidence, by when, stops/respapes this bet? "No" early is cheap (§3).
+  - type: checkboxes
+    id: exit-guards
+    attributes:
+      label: Exit guards (§3 state machine)
+      options:
+        - label: "discover → shape: problem statement + target KPI + evidence links recorded"
+        - label: "shape → build: PR/FAQ filed, appetite set, four risks evidenced/accepted, trio-shaped (incl. Tech Lead)"
+        - label: "Killed instead — rationale will be recorded on the OST"

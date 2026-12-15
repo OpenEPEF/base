@@ -1,0 +1,51 @@
+// Identical local/cloud env (Codespaces/Docker)
+// Installs mise + runs `mise install && hk install --global --mise`
+// (--global: hooks go to container-local ~/.gitconfig, not the bind-mounted
+// .git/, which can be read-only to vscode under rootless user namespaces.
+// hk itself recommends --global; the hook no-ops in repos without hk.pkl.)
+//
+// Mise state/cache permission fix:
+// The mise feature's build steps can leave ~/.local/state/mise (and the
+// volume-mounted ~/.local/share/mise) root-owned. Every mise invocation then
+// dies with "failed create_dir_all: ~/.local/state/mise … Permission denied" —
+// including the VS Code mise extension's automatic `mise trust` on activation,
+// which runs before postCreateCommand can repair anything.
+//   1. remoteEnv redirects state/cache into the share volume the extension and
+//      terminals inherit, so ~/.local/state is never needed.
+//   2. postCreateCommand reclaims ownership (sudo, passwordless for vscode in
+//      the base image) before the first explicit mise call.
+// An already-created container keeps its broken ownership until repaired:
+// run the chown in its terminal once, or Rebuild Container.
+
+{
+  "name": "base",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "remoteUser": "vscode",
+
+  "features": {
+    "ghcr.io/devcontainers-extra/features/mise:1": {}
+  },
+
+  "mounts": [
+    "source=mise-data-volume,target=/home/vscode/.local/share/mise,type=volume"
+  ],
+
+  "remoteEnv": {
+    "MISE_DATA_DIR": "/home/vscode/.local/share/mise",
+    "MISE_STATE_DIR": "/home/vscode/.local/share/mise/state",
+    "MISE_CACHE_DIR": "/home/vscode/.local/share/mise/cache"
+  },
+
+  "postCreateCommand": "sudo mkdir -p $HOME/.local/state/mise/incomplete-installs $HOME/.local/share/mise/state $HOME/.local/share/mise/cache $HOME/.cache/mise; sudo chown -R $(id -u):$(id -g) $HOME/.local/state $HOME/.local/share/mise $HOME/.cache/mise; mise trust && mise install --yes && mise run bootstrap && export PATH=\"$HOME/.local/share/mise/shims:$PATH\" && git config --global --add safe.directory \"$(pwd)\" && hk install --global --mise",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "hverlin.mise-vscode"
+        // TODO: Add project-specific IDE extensions
+      ]
+    }
+  }
+
+  // TODO: Add "forwardPorts" or "dockerComposeFile" if the service needs local DBs/queues
+}

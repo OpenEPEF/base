@@ -19,7 +19,7 @@ jobs:
     environment:
       name: production # Anchor for DORA Deployment Frequency & Lead Time metrics
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: jdx/mise-action@v5
       - run: mise run bootstrap
       - run: mise run build

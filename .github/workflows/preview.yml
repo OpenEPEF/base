@@ -16,7 +16,7 @@ jobs:
       name: preview-pr-${{ github.event.pull_request.number }}
       # TODO: Set `url: ${{ steps.deploy.outputs.url }}` once wired
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: jdx/mise-action@v5
       - run: mise run bootstrap
       - id: deploy

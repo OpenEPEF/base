@@ -19,7 +19,7 @@ jobs:
           echo "::error::'${{ github.head_ref }}' is a Stage 1–2 discovery/spike branch and cannot merge into main. Re-implement cleanly behind a feature flag on a short-lived delivery branch."
           exit 1
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # 2. Install pinned runtimes, hk, and scanners from mise.toml
       - uses: jdx/mise-action@v5

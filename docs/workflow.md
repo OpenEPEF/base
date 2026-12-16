@@ -1,8 +1,8 @@
-# Flow governance: board runbook & CVE state machine
+# Flow governance: board runbook & COVE state machine
 
 > **Canonical source is `FRAMEWORK.md` §3.** This file is the operational extraction
 > for configuring the board. If the two disagree, `FRAMEWORK.md` wins and this file
-> is wrong (drift between them is itself a CVE defect, §0 reading rule) — fix this
+> is wrong (drift between them is itself a COVE defect, §0 reading rule) — fix this
 > file, don't reinterpret the framework.
 
 ## Board fields (GitHub Projects v2 or equivalent, §8)
@@ -12,7 +12,7 @@ Perpetual dual-track board. Recommended fields:
 | Field | Type | Values / notes |
 |---|---|---|
 | `Track` | Single-select | `Discovery` · `Delivery` · `Cooldown` |
-| CVE status | Single-select (or Status) | Board statuses in the mapping table below |
+| COVE status | Single-select (or Status) | Board statuses in the mapping table below |
 | `Appetite` | Single-select | `Small Batch ≤2w` · `Big Bet 6w` · `—` |
 | `Outcome KPI` | Text/number | The Stage-1 target metric + baseline→target; set on the pitch (`01-pitch-prfaq.yml`) |
 | Pitch / OST | URL/link | Outcome candidate on the OST; PR/FAQ link for major bets |
@@ -21,12 +21,12 @@ WIP limits are enforced visually and socially: **finish before starting**
 (default ≈1–2 active items per 2 engineers, §3 Stage 3). GitHub Projects cannot
 hard-enforce WIP limits natively — the trio enforces them; a red WIP column is a
 diagnosed constraint to act on (§2), not a reporting problem to hide.
-No velocity/story-point fields: CVE replaces estimation theatre with appetite +
+No velocity/story-point fields: COVE replaces estimation theatre with appetite +
 outcome evidence (§8).
 
 ## State → board status mapping (§3)
 
-| CVE state | Board status | Track |
+| COVE state | Board status | Track |
 |---|---|---|
 | `intake` | Inbox | Discovery |
 | `discover` | Shaping / De-risking | Discovery |
@@ -45,7 +45,7 @@ gates. `guard_type: human` = Product Trio decision recorded on the issue;
 `automated` = CI/`mise` gate; `hybrid` = human decision on automated evidence.
 
 ```yaml
-workflow: cve-bet-lifecycle
+workflow: cove-bet-lifecycle
 initial_state: intake
 terminal_states: [next_bet, killed]   # next_bet loops to intake for the following bet
 

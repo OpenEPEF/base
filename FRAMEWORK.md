@@ -1,19 +1,19 @@
-# Continuous Value Engineering (CVE) Framework
+# Continuous Outcome & Value Engineering (COVE) Framework
 
 **Status:** Normative for every repository instantiated from this base template.
-**Reading rule:** `FRAMEWORK.md` says *why* and *in what order*; `AGENTS.md` tells humans and AI agents *how, in this repo, right now*; `docs/architecture.md` + `docs/adr/` record *boundaries and irreversible decisions*; `docs/pr_faq/` records *approved major bets (PR/FAQs, §3 Stage 2)*; `mise.toml` + `hk.pkl` *execute* the rules. If these documents disagree, stop and reconcile them — drift between them is itself a CVE defect.
+**Reading rule:** `FRAMEWORK.md` says *why* and *in what order*; `AGENTS.md` tells humans and AI agents *how, in this repo, right now*; `docs/architecture.md` + `docs/adr/` record *boundaries and irreversible decisions*; `docs/pr_faq/` records *approved major bets (PR/FAQs, §3 Stage 2)*; `mise.toml` + `hk.pkl` *execute* the rules. If these documents disagree, stop and reconcile them — drift between them is itself a COVE defect.
 
-> CVE's thesis: no off-the-shelf methodology covers problem-finding → production value. High-performing teams optimise for **speed of learning**: lightweight process, empowered teams, sharp problem framing, and engineering discipline made automatic by the repository — not by ceremony, estimation theatre, or heroic manual review.
+> COVE's thesis: no off-the-shelf methodology covers problem-finding → production value. High-performing teams optimise for **speed of learning**: lightweight process, empowered teams, sharp problem framing, and engineering discipline made automatic by the repository — not by ceremony, estimation theatre, or heroic manual review.
 
 ## 0. Purpose, Non-Goals, and Name
 
-- **CVE** is the operating framework. This template repo — *Empirical Product Engineering eXperience (EPEX)* (`README.md:1`) — is CVE's **reference implementation**: a tech-agnostic base whose fixed infrastructure stays nearly identical across projects while a thin adapter layer plugs in each stack (`README.md:6-11`).
+- **COVE** is the operating framework. This template repo — *Empirical Product Engineering eXperience (EPEX)* (`README.md:1`) — is COVE's **reference implementation**: a tech-agnostic base whose fixed infrastructure stays nearly identical across projects while a thin adapter layer plugs in each stack (`README.md:6-11`).
 - **Goal:** continuously convert validated customer problems into measured outcomes, with fast, reversible, observable delivery.
-- **Non-goals:** CVE is not Scrum-with-different-names, not a ticket factory, not Big Up Front Design, and not a licence to skip product validation because "engineering is fast now." AI assistance (§9) makes production of code cheap; it makes *understanding, boundaries, tests, and observability* the scarce assets.
+- **Non-goals:** COVE is not Scrum-with-different-names, not a ticket factory, not Big Up Front Design, and not a licence to skip product validation because "engineering is fast now." AI assistance (§9) makes production of code cheap; it makes *understanding, boundaries, tests, and observability* the scarce assets.
 
 ## 1. First Principles (Canon → Operational Consequence)
 
-| Principle | Source | CVE consequence |
+| Principle | Source | COVE consequence |
 |---|---|---|
 | Essential vs. accidental complexity; conceptual integrity; Brooks's Law | Brooks, *No Silver Bullet* (1986); *The Mythical Man-Month* (1975) | Tools (`mise`/`hk`/CI) only remove *accidental* friction. The ceiling is *essential* problem complexity → hence discovery, shaping, prototypes, and great designers/tech leads. Never "fix" a late bet by adding people mid-appetite. |
 | Information hiding; modules as work assignments | Parnas (1972) | Decompose by *decision likely to change*, hidden behind stable interfaces — never by flowchart step. Module boundaries = team ownership boundaries. |
@@ -24,15 +24,15 @@
 | Separate structural tidying from behaviour change; design has economics | Beck, *Tidy First?* (2023); XP/TDD | Refactor in small reversible steps, never mixed with features in the same commit. Spend design effort like money: preserve optionality, respect time-value. |
 | Evolutionary architecture; only Prudent & Deliberate debt is strategy | Fowler (1999/2018; debt quadrant 2009) | Architecture = shared understanding of "the important stuff," evolved. Reckless/inadvertent debt is not a strategy; deliberate debt needs a written repayment plan (ADR + cooldown capacity). |
 | Ubiquitous Language; Bounded Contexts | Evans (2003) | One shared domain vocabulary per context. Context boundaries are the strongest guardrail for humans *and* LLMs in complex domains. |
-| Conway's Law; Inverse Conway Maneuver | Conway (1968); Skelton & Pais (2019) | Systems mirror org communication. Design teams deliberately (stream-aligned, platform, enabling, complicated-subsystem) to obtain the loosely coupled architecture CVE needs. Watch cognitive load. |
-| Strategy Kernel: Diagnosis → Guiding Policies → Coherent Actions | Larson (2019, 2025), after Rumelt | CVE must be *written down* and trade-off-explicit; unwritten strategy is just recurring argument. |
+| Conway's Law; Inverse Conway Maneuver | Conway (1968); Skelton & Pais (2019) | Systems mirror org communication. Design teams deliberately (stream-aligned, platform, enabling, complicated-subsystem) to obtain the loosely coupled architecture COVE needs. Watch cognitive load. |
+| Strategy Kernel: Diagnosis → Guiding Policies → Coherent Actions | Larson (2019, 2025), after Rumelt | COVE must be *written down* and trade-off-explicit; unwritten strategy is just recurring argument. |
 | Map value chains; stop building commodities | Wardley (2016/2020) | Classify every component Genesis → Custom → Product → Commodity/Utility. Build only differentiators; buy/consume utilities. Revisit quarterly — evolution moves everything. |
 | Speed and stability coexist; DORA capabilities | Forsgren, Humble & Kim (2018) | Measure throughput *and* stability together. Loosely coupled architecture + continuous delivery + generative culture beat change-advisory boards. |
 | Debug unknown unknowns with high-cardinality events; own production | Majors, Fong-Jones & Miranda (2022) | Structured events, SLOs tied to customer outcomes, engineers on call for what they ship. Observability is a delivery-stage obligation, not an afterthought. |
 
 ## 2. Operating Model: Who Owns Value
 
-1. **Empowered Product Trio + stream-aligned team** (PM, Designer, Tech Lead/engineers). The trio owns an *outcome*, not a backlog: business viability, user experience, and technical feasibility are decided together, with engineers present in discovery from day one. A team receiving pre-decided tickets is a feature factory — CVE's primary anti-pattern.
+1. **Empowered Product Trio + stream-aligned team** (PM, Designer, Tech Lead/engineers). The trio owns an *outcome*, not a backlog: business viability, user experience, and technical feasibility are decided together, with engineers present in discovery from day one. A team receiving pre-decided tickets is a feature factory — COVE's primary anti-pattern.
 2. **Loosely coupled architecture as an org property** (Conway, inverse): teams must be able to build, test, and deploy independently. If a slice needs coordinated releases across teams, that coupling is a diagnosed constraint (Larson: name it, policy for it, coherent action to remove it), not normal life.
 3. **Dual-track, same team:** *Discovery* (what problem, for whom, why now) and *Delivery* (build/ship/learn) run in parallel in one team. Splitting "researchers" from "coders" recreates waterfall handoffs and loses the why.
 4. **Small WIP, coarse tasks:** tasks are vertical, user-testable slices — never micro-tickets ("create column", "add button"). Add process only when a specific, named bottleneck demands it.
@@ -82,8 +82,8 @@ validation, and CI gates. `guard_type: human` = Product Trio decision recorded o
 | `killed` | — (terminal) | — | Rationale recorded on OST/issue | — (terminal) |
 
 ```yaml
-# CVE bet lifecycle — canonical state machine (mirrors the diagram and table above)
-workflow: cve-bet-lifecycle
+# COVE bet lifecycle — canonical state machine (mirrors the diagram and table above)
+workflow: cove-bet-lifecycle
 initial_state: intake
 terminal_states: [next_bet, killed]   # next_bet loops to intake for the following bet
 
@@ -148,12 +148,12 @@ transitions:
 ## 4. Build-vs-Buy and Strategy Discipline
 
 Before shaping any bet, run two explicit checks (trade-offs written on the pitch issue):
-- **Wardley evolution check:** is this component a Genesis/Custom differentiator (build), a Product (buy/configure), or a Commodity/Utility (consume)? Building commodities burns appetite CVE reserves for learning.
+- **Wardley evolution check:** is this component a Genesis/Custom differentiator (build), a Product (buy/configure), or a Commodity/Utility (consume)? Building commodities burns appetite COVE reserves for learning.
 - **Larson kernel check:** Diagnosis (honest constraint), Guiding Policies (the trade-off rule applied, e.g. "appetite over estimate," "flag over branch"), Coherent Actions (next funded step). If the kernel cannot be written in one page, the team does not yet have a strategy — only opinions.
 
-## 5. The Automation Substrate: `mise` + `hk` (Why They Fit CVE)
+## 5. The Automation Substrate: `mise` + `hk` (Why They Fit COVE)
 
-CVE's rule — *make the right behaviour automatic and the wrong behaviour hard* — needs five cooperating layers. `mise` and `hk` are two of them; neither is "just a tool choice," and the earlier `lefthook`/per-stack-command approach is **superseded**:
+COVE's rule — *make the right behaviour automatic and the wrong behaviour hard* — needs five cooperating layers. `mise` and `hk` are two of them; neither is "just a tool choice," and the earlier `lefthook`/per-stack-command approach is **superseded**:
 
 | Layer | Artefact | Question it answers |
 |---|---|---|
@@ -176,7 +176,7 @@ CVE's rule — *make the right behaviour automatic and the wrong behaviour hard*
 | `mise run test:acceptance` | Full acceptance/contract/coverage (CI gate) | Defaults to `test`; projects override (`mise.toml:70-73`) |
 | `mise run build`, `deploy:preview`, `deploy:prod`, `test:smoke` | Artefact, ephemeral preview, production, post-deploy synthetic check | Fail-fast stubs until defined (`mise.toml:75-93`) |
 
-**Rules:** (1) Stack commands (`pnpm …`, `pytest …`) belong *inside* task definitions, never in docs/CI/agent instructions. (2) A stub that exits 1 is a guardrail, not a bug: **a repo whose `test`/`build` tasks are still stubs is not ready for real delivery** (§13). (3) Tool versions are pinned in `mise.toml` (`hk 2.16.0`, `gitleaks 8.24.0` today) — "works on my machine" is accidental complexity CVE refuses to pay for. (4) This is *Agent Experience* as much as DevEx: fast, predictable, stack-hidden verbs let agents orchestrate work without probing package managers (see §9). Brooks: `mise` removes accidental friction so teams can spend cognition on essential complexity.
+**Rules:** (1) Stack commands (`pnpm …`, `pytest …`) belong *inside* task definitions, never in docs/CI/agent instructions. (2) A stub that exits 1 is a guardrail, not a bug: **a repo whose `test`/`build` tasks are still stubs is not ready for real delivery** (§13). (3) Tool versions are pinned in `mise.toml` (`hk 2.16.0`, `gitleaks 8.24.0` today) — "works on my machine" is accidental complexity COVE refuses to pay for. (4) This is *Agent Experience* as much as DevEx: fast, predictable, stack-hidden verbs let agents orchestrate work without probing package managers (see §9). Brooks: `mise` removes accidental friction so teams can spend cognition on essential complexity.
 
 ### 5.2 `hk` — quality gates as code, in two profiles
 `hk.pkl` (Pkl config amending `hk:/Config.pkl`, `hk.pkl:1-2`) declares gates once; `mise` verbs and CI invoke them. Two profiles are the whole point:
@@ -210,7 +210,7 @@ my-service/
 └── src/ & tests/                       # loosely coupled modules; deterministic tests
 ```
 
-- **Fixed infrastructure** (rarely touched per project): devcontainer, `AGENTS.md`, CI workflows. **Adapter layer** (per project): `mise.toml` stack sections, `hk.pkl` stack steps (`README.md:9-10`). Changing the fixed layer changes CVE itself — do it via ADR, in the template, not per-repo drift.
+- **Fixed infrastructure** (rarely touched per project): devcontainer, `AGENTS.md`, CI workflows. **Adapter layer** (per project): `mise.toml` stack sections, `hk.pkl` stack steps (`README.md:9-10`). Changing the fixed layer changes COVE itself — do it via ADR, in the template, not per-repo drift.
 - **`AGENTS.md` is progressive disclosure, not a manual:** commands, boundaries, guardrails; everything else by link to `docs/`. Tool-specific rule files (`.cursorrules` etc.) that duplicate it are prohibited — they drift.
 - **Template status (honest inventory):** `docs/architecture.md`, `docs/adr/` (process + template), `docs/pr_faq/` (process + template), the three issue templates, `pull_request_template.md`, `CODEOWNERS`, `dependabot.yml`, the OST/workflow/instantiation docs, and `README.md`'s opinionated choices are complete *generic* artefacts for instantiation. What remains downstream is the stack adapter (`mise.toml`/`hk.pkl` stubs, §5.1), forge settings, and product wiring (§13.1, §13.4–13.5) — obligations to complete at instantiation, tracked in `docs/instantiation-checklist.md`. The `deploy:prod` task name is canonical and already reconciled with `cd-production.yml` in this template; verify it stays reconciled downstream (§13.2).
 - Feature flags (OpenFeature-compatible provider of choice) with local override for tests/previews: incomplete work lives behind flags in production-invisible states; flag *removal* requires a PR linked to an ADR (`AGENTS.md:22`).
@@ -244,12 +244,12 @@ Enforced in CI (`ci.yml:16-20`): spikes `spike/*`/`discovery/*` produce evidence
 ## 8. Flow Governance & Cadence
 
 - **Perpetual dual-track board** (GitHub Projects v2 or equivalent): `Track ∈ {Discovery, Delivery, Cooldown}`, `Status: Inbox → Shaping/De-risking → Ready → In Progress (WIP!) → In Review/Preview → Shipped & Measuring`, plus `Appetite` and `Outcome KPI` fields. WIP limits are enforced visually and socially: finish before starting.
-- **Cadence:** weekly discovery interviews/probes; appetite cycles (≤2w small / 6w bet) followed by Cooldown; shaping sessions always trio-complete. No velocity/story-point reporting — CVE replaces estimation theatre with appetite + outcome evidence.
+- **Cadence:** weekly discovery interviews/probes; appetite cycles (≤2w small / 6w bet) followed by Cooldown; shaping sessions always trio-complete. No velocity/story-point reporting — COVE replaces estimation theatre with appetite + outcome evidence.
 - **Escalation rules:** appetite exhausted → stop/reshape/re-bet by explicit decision; four-risks unresolved → no delivery build; boundary/flag-removal change → ADR first; ambiguous requirements → surface assumptions before coding (`AGENTS.md:23`). Adding people mid-bet to "catch up" violates Brooks's Law — re-shape scope instead.
 
 ## 9. AI-Assisted Development Guardrails (2025–2026 Adaptation)
 
-AI amplifies the system it enters: where validation is weak, throughput becomes review overload, instability, and rework (the pattern behind falling elite-team shares despite near-universal AI adoption in Google's 2025 DORA reporting, as summarised in the prior `FRAMEWORK.md`). CVE therefore governs AI, not merely permits it.
+AI amplifies the system it enters: where validation is weak, throughput becomes review overload, instability, and rework (the pattern behind falling elite-team shares despite near-universal AI adoption in Google's 2025 DORA reporting, as summarised in the prior `FRAMEWORK.md`). COVE therefore governs AI, not merely permits it.
 
 ### 9.1 Repo rules are the contract
 
@@ -279,13 +279,13 @@ When code is cheap and disposable, tests, specs, SLOs, and high-cardinality tele
 
 Never report lines of code, story points, velocity rigging, or AI token usage. Report, per team/system:
 
-| Signal | Definition (operational) | CVE target/direction |
+| Signal | Definition (operational) | COVE target/direction |
 |---|---|---|
 | Deployment Frequency | Production-Environment deploys per day/week | On-demand → multiple/day |
 | Lead Time for Changes | First commit → production deploy | <1 day |
 | Change Failure Rate | Deploys causing degradation / total | ≲5% |
 | Failed Deployment Recovery Time | Failure → restored service | <1 hour |
-| Rework Rate *(CVE-tracked fifth signal)* | Unplanned fixes for production issues | Trending down; investigate spikes as learning failures |
+| Rework Rate *(COVE-tracked fifth signal)* | Unplanned fixes for production issues | Trending down; investigate spikes as learning failures |
 
 Plus, mandatory: **(a)** the bet's outcome KPI vs. OST prediction; **(b)** observability evidence — structured high-cardinality events on critical paths, SLOs tied to customer outcomes, smoke test (`test:smoke`) green post-deploy. GitHub does not compute DORA natively: derive frequency/lead-time from the `production` Environment/Deployments API, and wire incident/rollback records (linked SHA) back to the deployment log for failure/recovery/rework. A team that ships fast while outcomes flatline is optimising output, not value — re-enter Stage 1.
 
@@ -293,13 +293,13 @@ Plus, mandatory: **(a)** the bet's outcome KPI vs. OST prediction; **(b)** obser
 
 Feature factories & roadmap-as-orders · Scrum theatre/velocity gaming · story-point estimation instead of appetite · horizontal micro-tickets · Big Up Front Design · PM-only shaping · solving the stated problem without JTBD evidence · long-lived branches & merge queues of pain · bypassing/removing flags without ADR · drive-by refactors mixed with behaviour · premature optimisation & clever code (Dijkstra/Knuth) · shallow classes/classitis (Ousterhout) · complecting state/timing/identity (Hickey) · reckless or inadvertent debt presented as strategy (Fowler) · building commodities (Wardley) · manual CAB bottlenecks · AI slop: unverified agent code + agent-written tests as sole evidence · measuring tokens/lines · "shipped" declared without outcome/observability evidence · adding staff to a late bet (Brooks).
 
-## 12. Trade-Offs CVE Accepts Explicitly
+## 12. Trade-Offs COVE Accepts Explicitly
 
 Appetite fixed / scope variable trades estimate accuracy for learning speed and kill-ability · TBD + flags trades flag-debt discipline for integration safety · squash-only trades commit-history detail for one-step revertability · Merge Queue trades minutes of latency for an always-green trunk · `hk --slow` in CI trades compute for confidence, kept off commits to protect flow · `mise`/`hk` standardisation trades per-stack freedom for one contract across humans, agents, devcontainers, and CI · protected acceptance tests trade agent velocity for trustworthy evidence. Each trade-off is revisable — by ADR, with evidence, never by drift.
 
 ## 13. Instantiation Checklist: From Template to Serious Development Work
 
-A repo may not be called "CVE-running" until **Gate 0** passes.
+A repo may not be called "COVE-running" until **Gate 0** passes.
 
 ### 13.1 Adapter
 

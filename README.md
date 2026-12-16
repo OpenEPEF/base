@@ -1,6 +1,6 @@
 # Empirical Product Engineering eXperience (EPEX)
 
-Empirical Product Engineering eXperience (EPEX) is a Continuous Value Engineering (CVE) framework.
+Empirical Product Engineering eXperience (EPEX) is a Continuous Outcome & Value Engineering (COVE) framework.
 This repository defines the outline and layout for starting a new project.
 
 Tech-agnostic base template designed to act as a common interface across any repository (Node, Python, Go, Rust, polyglot, etc.).
@@ -22,18 +22,18 @@ The core design principle is simple:
 
 ## Instantiating this template
 
-This repo is CVE's reference implementation, not yet a "CVE-running" project. The fail-fast `test`/`build`/`deploy:*` tasks in `mise.toml` are intentional guardrails until a downstream repo defines its adapter (§5.1). Before calling an instantiated repo CVE-running, every item in [`docs/instantiation-checklist.md`](docs/instantiation-checklist.md) (Gate 0, `FRAMEWORK.md` §13) must pass with evidence.
+This repo is COVE's reference implementation, not yet a "COVE-running" project. The fail-fast `test`/`build`/`deploy:*` tasks in `mise.toml` are intentional guardrails until a downstream repo defines its adapter (§5.1). Before calling an instantiated repo COVE-running, every item in [`docs/instantiation-checklist.md`](docs/instantiation-checklist.md) (Gate 0, `FRAMEWORK.md` §13) must pass with evidence.
 
 ## Documentation map
 
 | Path | Purpose |
 |---|---|
-| `FRAMEWORK.md` | CVE doctrine: principles, workflow state machine, rules, Definition of Done (§3, §13, §14) |
+| `FRAMEWORK.md` | COVE doctrine: principles, workflow state machine, rules, Definition of Done (§3, §13, §14) |
 | `AGENTS.md` | Short, binding instructions for humans and agents in *this* repo |
 | `docs/architecture.md` | Module boundaries, bounded contexts, service contracts |
 | `docs/adr/` | Short Architecture Decision Records (+ process/template) |
 | `docs/pr_faq/` | Approved 1-page PR/FAQs for major bets (+ template) |
 | `docs/discovery/opportunity-solution-tree.md` | OST template: outcome → opportunities → solutions → tests |
-| `docs/workflow.md` | Board fields/statuses/WIP limits; CVE state machine extraction |
+| `docs/workflow.md` | Board fields/statuses/WIP limits; COVE state machine extraction |
 | `docs/instantiation-checklist.md` | Gate 0 checklist for instantiating this template |
 | `.github/ISSUE_TEMPLATE/` | Pitch/PR-FAQ, assumption-test, and delivery-slice forms (§3) |

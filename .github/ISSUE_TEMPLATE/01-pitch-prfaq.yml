@@ -5,10 +5,10 @@ body:
   - type: markdown
     attributes:
       value: |
-        **CVE Stage 1→2.** No delivery slice may be marked Ready from a pitch that
+        **COVE Stage 1→2.** No delivery slice may be marked Ready from a pitch that
         has not passed the guards below (§3 exit criteria). Shaping is done by the
         Product Trio together — never PM-only. Board fields to set: `Track`,
-        `Appetite`, `Outcome KPI`, CVE state (see `docs/workflow.md`).
+        `Appetite`, `Outcome KPI`, COVE state (see `docs/workflow.md`).
   - type: input
     id: ost-outcome
     attributes:

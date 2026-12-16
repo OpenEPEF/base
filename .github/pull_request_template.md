@@ -1,5 +1,5 @@
 <!--
-CVE PR checklist (FRAMEWORK.md §7, §14). One PR = one atomic, revertible slice:
+COVE PR checklist (FRAMEWORK.md §7, §14). One PR = one atomic, revertible slice:
 squash-merged, short-lived branch, incomplete work behind a feature flag.
 Structural tidying and behaviour change never mix in one PR (§1, Beck).
 Delete sections that genuinely do not apply — and say why.

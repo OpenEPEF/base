@@ -1,7 +1,7 @@
 # Module boundaries & service contracts
 
 > **Template status:** the structure and default rules below are complete for a generic
-> CVE instantiation. At instantiation, confirm or replace §2's rules with the project's
+> COVE instantiation. At instantiation, confirm or replace §2's rules with the project's
 > own (2–4 rules minimum), record the decision as an ADR if you change a default, and
 > delete this notice. Nothing here overrides `FRAMEWORK.md` — if they disagree, stop
 > and reconcile them (`FRAMEWORK.md` reading rule).

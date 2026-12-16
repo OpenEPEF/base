@@ -5,7 +5,7 @@
 #   - Owners must be GitHub users (@username) or teams (@org/team) with repo read access.
 #   - Later rules override earlier ones for matching paths; more specific paths win.
 #   - CODEOWNERS only *requests* review. It blocks merges only if branch protection /
-#     rulesets require code-owner review — CVE intent is lightweight review (§7.3),
+#     rulesets require code-owner review — COVE intent is lightweight review (§7.3),
 #     so do not enable "require code owner review" without an ADR.
 #   - At instantiation: replace @developer placeholders below with the accountable
 #     trio / stream-aligned team per area, and add one ownership line per bounded

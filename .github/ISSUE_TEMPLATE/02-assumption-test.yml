@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        **CVE Stage 1–2 probe.** Run on a `spike/*` or `discovery/*` branch (or as a
+        **COVE Stage 1–2 probe.** Run on a `spike/*` or `discovery/*` branch (or as a
         throwaway prototype): such branches **never merge to `main`** (§7.4, enforced
         in `ci.yml`). The deliverable is *evidence*; delivery slices re-implement
         cleanly behind a feature flag on short-lived branches.

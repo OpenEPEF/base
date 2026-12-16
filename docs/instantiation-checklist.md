@@ -1,7 +1,7 @@
 # Instantiation checklist — Gate 0 (`FRAMEWORK.md` §13)
 
 > For the repo **instantiated from** this template. A repo may not be called
-> "CVE-running" until every item below passes **with evidence linked** — not assumed.
+> "COVE-running" until every item below passes **with evidence linked** — not assumed.
 > This template repo ships §B and §C complete; §A, §D, §E, §F are downstream
 > obligations (the `mise.toml` fail-fast stubs are intentional guardrails until §A).
 > Work through the sections in order; record evidence (command output, CI run,

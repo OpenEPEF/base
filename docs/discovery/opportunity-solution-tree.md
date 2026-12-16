@@ -4,7 +4,7 @@
 > **opportunities/pains** → candidate **solutions** → **assumption tests** → evidence.
 > This file is the default OST location; if your team keeps the OST in an external
 > tool instead, replace this file with a one-line pointer to it and record the
-> decision (never keep two OSTs — drift is a CVE defect).
+> decision (never keep two OSTs — drift is a COVE defect).
 > Delete the italic example rows once your first real outcome is entered.
 
 ## How to maintain it

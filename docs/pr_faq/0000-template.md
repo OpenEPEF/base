@@ -25,15 +25,15 @@ one breath · closing benefit. If this reads as internal tooling — stop and re
 ### Internal / operational
 
 - **How does it interact with existing systems, teams, boundaries?** <cite docs/architecture.md contexts/contracts; any ADR needed?>
-- **What feature flag, rollout, and rollback?** <flag name/state; revert-the-squash-commit rollback, §7/§14>
-- **Build, buy, or consume? (Wardley §4)** <Genesis/Custom differentiator = build; Product = buy/configure; Commodity/Utility = consume>
+- **What feature flag, rollout, and rollback?** <flag name/state; revert-the-squash-commit rollback; see [Git & GitHub Rules](../../FRAMEWORK.md#7-git--github-operating-rules-trunk-based-development) and [Definition of Done](../../FRAMEWORK.md#14-definitions-of-done)>
+- **Build, buy, or consume? (Wardley — see [Build-vs-Buy & Strategy](../../FRAMEWORK.md#4-build-vs-buy-and-strategy-discipline))** <Genesis/Custom differentiator = build; Product = buy/configure; Commodity/Utility = consume>
 
 ### Viability & risk
 
 - **Legal/economics/security/privacy exposure?** <review owner + outcome, or explicit acceptance>
 - **What does success cost to run?** <unit economics at target volume>
 
-## Four-risks evidence (Cagan, §3 Stage 2)
+## Four-risks evidence (Cagan; see [Stage 2 — Shaping](../../FRAMEWORK.md#stage-2--product-definition--risk-filtering-shaping))
 
 | Risk | Cheapest falsifying probe | Evidence (link) | Verdict |
 |---|---|---|---|
@@ -44,7 +44,7 @@ one breath · closing benefit. If this reads as internal tooling — stop and re
 
 _Assumption-test issues: <links to `.github/ISSUE_TEMPLATE/02-assumption-test.yml` probes>_
 
-## Strategy kernel (§4, one page or it isn't strategy)
+## Strategy kernel ([Build-vs-Buy & Strategy](../../FRAMEWORK.md#4-build-vs-buy-and-strategy-discipline); one page or it isn't strategy)
 
 - **Diagnosis:** <honest constraint>
 - **Guiding policies:** <trade-off rules applied, e.g. appetite over estimate, flag over branch>
@@ -55,4 +55,4 @@ _Assumption-test issues: <links to `.github/ISSUE_TEMPLATE/02-assumption-test.ym
 - **Appetite:** ≤2w / 6w · **Target outcome KPI:** <metric, baseline → target, by when>
 - **Decision:** approved \| killed \| deferred · **Deciders/date:** <trio>
 - **Kill criteria:** <evidence that stops this bet mid-appetite>
-- _Post-ship (fill at `measure`, §14): actual KPI vs. prediction · DORA signals · learnings written to OST · flags removed (ADR) or retained · debt taken/repaid_
+- _Post-ship (fill at `measure`; see [Definition of Done](../../FRAMEWORK.md#14-definitions-of-done)): actual KPI vs. prediction · DORA signals · learnings written to OST · flags removed (ADR) or retained · debt taken/repaid_

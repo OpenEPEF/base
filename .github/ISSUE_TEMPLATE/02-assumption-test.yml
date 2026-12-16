@@ -1,12 +1,12 @@
 name: "02 · Assumption test (discovery probe)"
-description: "Cheapest falsifying probe for one of the four risks — spike/prototype evidence, never production code (FRAMEWORK.md §3 Stage 2, §7.4)."
+description: "Cheapest falsifying probe for one of the four risks — spike/prototype evidence, never production code (FRAMEWORK.md “Stage 2 — Shaping” and “Spike Branches”)."
 title: "Assumption test: <risk> — <hypothesis short name>"
 body:
   - type: markdown
     attributes:
       value: |
         **COVE Stage 1–2 probe.** Run on a `spike/*` or `discovery/*` branch (or as a
-        throwaway prototype): such branches **never merge to `main`** (§7.4, enforced
+        throwaway prototype): such branches **never merge to `main`** (FRAMEWORK.md “Spike Branches”, enforced
         in `ci.yml`). The deliverable is *evidence*; delivery slices re-implement
         cleanly behind a feature flag on short-lived branches.
   - type: input
@@ -20,7 +20,7 @@ body:
   - type: dropdown
     id: risk-type
     attributes:
-      label: Risk under test (Cagan's four, §3)
+      label: Risk under test (Cagan's four; FRAMEWORK.md “End-to-End Workflow”)
       options:
         - "Value — customers want it"
         - "Usability — customers can use it"
@@ -52,7 +52,7 @@ body:
     id: timebox
     attributes:
       label: Timebox
-      description: "Hours/days box. The probe stops at the box — scope bends, appetite does not silently extend (§3 Stage 2)."
+      description: "Hours/days box. The probe stops at the box — scope bends, appetite does not silently extend (FRAMEWORK.md “Stage 2 — Shaping”)."
       placeholder: "e.g. 2 days"
     validations:
       required: true
@@ -84,9 +84,9 @@ body:
         - "Proceed — evidence supports the bet"
         - "Reshape — re-scope within appetite and re-probe"
         - "Kill — record rationale on OST/pitch"
-        - "Inconclusive — iterate discovery (stays in `discover`, §3)"
+        - "Inconclusive — iterate discovery (stays in `discover`; FRAMEWORK.md “End-to-End Workflow”)"
   - type: textarea
     id: learnings
     attributes:
       label: Learnings written back
-      description: "What changed on the OST / PR-FAQ / pitch as a result. Unrecorded learning is lost learning (§3 Stage 1, §14)."
+      description: "What changed on the OST / PR-FAQ / pitch as a result. Unrecorded learning is lost learning (FRAMEWORK.md “Stage 1 — Discover” and “Definition of Done”)."

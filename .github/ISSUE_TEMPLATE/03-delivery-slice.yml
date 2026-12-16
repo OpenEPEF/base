@@ -1,14 +1,14 @@
 name: "03 · Delivery slice (Step 3 implementation)"
-description: "Thin, shippable, user-testable vertical slice behind a flag, meeting the Definition of Done (FRAMEWORK.md §3 Stage 3, §14)."
+description: "Thin, shippable, user-testable vertical slice behind a flag, meeting the Definition of Done (FRAMEWORK.md “Stage 3 — Execution” and “Definition of Done”)."
 title: "Slice: <user-testable outcome>"
 body:
   - type: markdown
     attributes:
       value: |
         **COVE Stage 3 slice.** Vertical and user-testable — never a horizontal
-        micro-ticket ("create column", "add button", §2/§11). Short-lived branch
+        micro-ticket ("create column", "add button"; FRAMEWORK.md “Operating Model” and “Anti-Patterns”). Short-lived branch
         (<1–2 days), merged to `main` daily, incomplete work behind a feature flag.
-        Finish line: trio-reviewed preview **and** `mise run check:full && mise run test` green (§14).
+        Finish line: trio-reviewed preview **and** `mise run check:full && mise run test` green (FRAMEWORK.md “Definition of Done”).
   - type: input
     id: linked-pitch
     attributes:
@@ -21,14 +21,14 @@ body:
     id: slice-outcome
     attributes:
       label: Slice outcome & acceptance criteria
-      description: "What a user can now do/test, and how we'll know it works. Behaviour only — structural tidying goes in its own commit/PR (§1, Beck)."
+      description: "What a user can now do/test, and how we'll know it works. Behaviour only — structural tidying goes in its own commit/PR (FRAMEWORK.md “First Principles”, Beck)."
     validations:
       required: true
   - type: input
     id: feature-flag
     attributes:
       label: Feature flag (name + state)
-      description: "Flag name and intended production state (off/on/percentage). No flag = only for already-complete, immediately visible behaviour; justify either way. Removal later requires an ADR (§6)."
+      description: "Flag name and intended production state (off/on/percentage). No flag = only for already-complete, immediately visible behaviour; justify either way. Removal later requires an ADR (FRAMEWORK.md “System of Record”)."
       placeholder: "e.g. `ordering.v2` — default OFF, enabled for preview env only"
     validations:
       required: true
@@ -38,38 +38,38 @@ body:
       label: Tests (every behaviour change needs a deterministic automated test — AGENTS.md)
       options:
         - label: "Unit/integration tests added or updated (deterministic — no sleeps/flakes)"
-        - label: "Protected acceptance/contract tests pass (`mise run test:acceptance`) — suite itself changed only via human-reviewed PR (§9.2)"
+        - label: "Protected acceptance/contract tests pass (`mise run test:acceptance`) — suite itself changed only via human-reviewed PR (FRAMEWORK.md “AI Test Contract”)"
         - label: "`mise run test:watch` used for the Red–Green–Refactor loop"
   - type: textarea
     id: test-evidence
     attributes:
       label: Test & gate evidence
-      description: "Commands run and results — at minimum `mise run check:full && mise run test`. Paste output or link CI run. Green tests evidence bugs' presence/absence limits (§1 Dijkstra) — never claim proof."
+      description: "Commands run and results — at minimum `mise run check:full && mise run test`. Paste output or link CI run. Green tests evidence bugs' presence/absence limits (FRAMEWORK.md “First Principles”, Dijkstra) — never claim proof."
     validations:
       required: true
   - type: input
     id: preview-url
     attributes:
       label: Preview environment URL (fill in on the PR)
-      description: "Ephemeral preview from `mise run deploy:preview` for Product Trio Value/Usability review *before* merge (§7.5)."
+      description: "Ephemeral preview from `mise run deploy:preview` for Product Trio Value/Usability review *before* merge (FRAMEWORK.md “Preview per PR”)."
   - type: textarea
     id: observability
     attributes:
-      label: Observability / outcome instrumentation (§10)
-      description: "Structured events emitted on the critical path (names/fields), SLO touched, and how the outcome KPI will move. Every slice ships its instrumentation (§9.6)."
+      label: Observability / outcome instrumentation (FRAMEWORK.md “Measurement”)
+      description: "Structured events emitted on the critical path (names/fields), SLO touched, and how the outcome KPI will move. Every slice ships its instrumentation (FRAMEWORK.md “Observability”)."
     validations:
       required: true
   - type: textarea
     id: rollback
     attributes:
       label: Rollback
-      description: "Default: revert the single squash commit, roll back via flag/deploy (§3 Stage 4). State any exception here — it will also be noted on the PR."
+      description: "Default: revert the single squash commit, roll back via flag/deploy (FRAMEWORK.md “Stage 4 — Delivery”). State any exception here — it will also be noted on the PR."
     validations:
       required: true
   - type: checkboxes
     id: dod
     attributes:
-      label: Definition of Done — per slice (FRAMEWORK.md §14)
+      label: Definition of Done — per slice (FRAMEWORK.md “Definition of Done”)
       options:
         - label: "Linked pitch/assumption evidence above"
         - label: "`mise run check:full && mise run test` green; `mise run fix` artefacts committed only as deliberate local changes"

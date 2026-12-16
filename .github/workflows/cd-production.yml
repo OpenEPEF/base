@@ -23,5 +23,5 @@ jobs:
       - uses: jdx/mise-action@v5
       - run: mise run bootstrap
       - run: mise run build
-      - run: mise run deploy:prod # Canonical task name (mise.toml); see FRAMEWORK.md §13.2
+      - run: mise run deploy:prod # Canonical task name (mise.toml); see FRAMEWORK.md “Naming”
       - run: mise run test:smoke

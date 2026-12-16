@@ -1,7 +1,7 @@
-# Automated dependency hygiene (FRAMEWORK.md §6).
+# Automated dependency hygiene (FRAMEWORK.md “System of Record”).
 #
 # Adaptation is intentional in the fixed layer: this file only pins `github-actions`
-# today. At instantiation (adapter step, FRAMEWORK.md §13.1), add the ecosystems that
+# today. At instantiation (adapter step, FRAMEWORK.md “Adapter”), add the ecosystems that
 # match the stack chosen in mise.toml — do NOT add speculative ecosystems, or
 # Dependabot opens no-op/erroring update jobs. Examples to uncomment/adapt:
 #
@@ -11,7 +11,7 @@
 #   - package-ecosystem: "cargo" # Rust (directory: "/")
 #   - package-ecosystem: "docker" / "devcontainers" # only if images are used
 #
-# Dependency bumps follow §7.3: trivial dep bumps may auto-approve; anything
+# Dependency bumps follow FRAMEWORK.md “Merge Queue”: trivial dep bumps may auto-approve; anything
 # touching mise.toml [tools] pins must re-run `mise install` + bootstrap.
 
 version: 2

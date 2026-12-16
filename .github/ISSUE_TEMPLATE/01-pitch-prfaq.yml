@@ -1,12 +1,12 @@
 name: "01 · Pitch / PR-FAQ (Stage 1–2 bet)"
-description: "Outcome candidate → evidenced problem → shaped bet with PR/FAQ, appetite, and four-risks evidence (FRAMEWORK.md §3)."
+description: "Outcome candidate → evidenced problem → shaped bet with PR/FAQ, appetite, and four-risks evidence (FRAMEWORK.md “End-to-End Workflow”)."
 title: "Pitch: <outcome candidate>"
 body:
   - type: markdown
     attributes:
       value: |
         **COVE Stage 1→2.** No delivery slice may be marked Ready from a pitch that
-        has not passed the guards below (§3 exit criteria). Shaping is done by the
+        has not passed the guards below (FRAMEWORK.md “End-to-End Workflow” exit criteria). Shaping is done by the
         Product Trio together — never PM-only. Board fields to set: `Track`,
         `Appetite`, `Outcome KPI`, COVE state (see `docs/workflow.md`).
   - type: input
@@ -24,7 +24,7 @@ body:
       description: |
         Whose progress, in what workflow, with what friction — from interviews/probes,
         not feature requests. Link evidence (notes, transcripts, probes). No solution
-        selection yet: "the problem you start with is almost never the real problem" (§3 Stage 1).
+        selection yet: "the problem you start with is almost never the real problem" (FRAMEWORK.md “Stage 1 — Discover”).
     validations:
       required: true
   - type: input
@@ -41,7 +41,7 @@ body:
       label: PR/FAQ (approved major bets)
       description: |
         Link the 1-page PR/FAQ under `docs/pr_faq/` (Big Bets, boundary-crossing, or
-        new-capability bets). Required before `shape → build` (§3). If the press
+        new-capability bets). Required before `shape → build` (FRAMEWORK.md “End-to-End Workflow”). If the press
         release cannot say why a customer cares, rework or kill.
   - type: dropdown
     id: appetite
@@ -80,7 +80,7 @@ body:
   - type: textarea
     id: wardley-larson
     attributes:
-      label: "Strategy checks (FRAMEWORK.md §4 — written on the pitch)"
+      label: "Strategy checks (FRAMEWORK.md “Build-vs-Buy & Strategy” — written on the pitch)"
       description: |
         Wardley: Genesis/Custom (build a differentiator) vs Product (buy/configure)
         vs Commodity/Utility (consume)? Building commodities burns appetite.
@@ -92,11 +92,11 @@ body:
     id: assumptions-kill
     attributes:
       label: Open assumptions & kill criteria
-      description: What evidence, by when, stops/respapes this bet? "No" early is cheap (§3).
+      description: What evidence, by when, stops/respapes this bet? "No" early is cheap (FRAMEWORK.md “End-to-End Workflow”).
   - type: checkboxes
     id: exit-guards
     attributes:
-      label: Exit guards (§3 state machine)
+      label: Exit guards (FRAMEWORK.md “End-to-End Workflow” state machine)
       options:
         - label: "discover → shape: problem statement + target KPI + evidence links recorded"
         - label: "shape → build: PR/FAQ filed, appetite set, four risks evidenced/accepted, trio-shaped (incl. Tech Lead)"

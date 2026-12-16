@@ -1,7 +1,7 @@
 <!--
-COVE PR checklist (FRAMEWORK.md §7, §14). One PR = one atomic, revertible slice:
+COVE PR checklist (FRAMEWORK.md “Git & GitHub Rules” and “Definition of Done”). One PR = one atomic, revertible slice:
 squash-merged, short-lived branch, incomplete work behind a feature flag.
-Structural tidying and behaviour change never mix in one PR (§1, Beck).
+Structural tidying and behaviour change never mix in one PR (FRAMEWORK.md “First Principles”, Beck).
 Delete sections that genuinely do not apply — and say why.
 -->
 
@@ -14,7 +14,7 @@ Delete sections that genuinely do not apply — and say why.
 
 ## Preview (Product Trio Value + Usability review)
 
-- Preview URL: <!-- ephemeral URL from `mise run deploy:preview` (§7.5) -->
+- Preview URL: <!-- ephemeral URL from `mise run deploy:preview` (FRAMEWORK.md “Preview per PR”) -->
 - [ ] Trio reviewed the preview for Value and Usability (not just code)
 
 ## Feature flag
@@ -26,19 +26,19 @@ Delete sections that genuinely do not apply — and say why.
 ## Verification gates
 
 - [ ] `mise run check:full && mise run test` green (paste output or link CI)
-- [ ] `mise run test:acceptance` green — protected suite unchanged, or changed via human-reviewed PR (§9.2)
+- [ ] `mise run test:acceptance` green — protected suite unchanged, or changed via human-reviewed PR (FRAMEWORK.md “AI Test Contract”)
 - [ ] Deterministic tests added for every behaviour change (no new flakes/sleeps)
 
 ## Rollback
 
-<!-- Default: revert this PR's single squash commit; roll back via flag/deploy (§3 Stage 4).
+<!-- Default: revert this PR's single squash commit; roll back via flag/deploy (FRAMEWORK.md “Stage 4 — Delivery”).
      Note any exception (data migration, external side-effect) and the incident link if used. -->
 
 ## Boundaries & ADRs
 
-- [ ] No boundary/contract change, OR `docs/architecture.md` + ADR updated in this PR (§6)
-- [ ] No flag bypass/removal, OR removal PR linked to its ADR (§6)
+- [ ] No boundary/contract change, OR `docs/architecture.md` + ADR updated in this PR (FRAMEWORK.md “System of Record”)
+- [ ] No flag bypass/removal, OR removal PR linked to its ADR (FRAMEWORK.md “System of Record”)
 
 ## Observability & outcome
 
-<!-- Structured events emitted, SLO touched, `test:smoke` expectation, KPI movement to watch (§10). -->
+<!-- Structured events emitted, SLO touched, `test:smoke` expectation, KPI movement to watch (FRAMEWORK.md “Measurement”). -->

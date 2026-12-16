@@ -1,7 +1,7 @@
 # Continuous Outcome & Value Engineering (COVE) Framework
 
 **Status:** Normative for every repository instantiated from this base template.
-**Reading rule:** `FRAMEWORK.md` says *why* and *in what order*; `AGENTS.md` tells humans and AI agents *how, in this repo, right now*; `docs/architecture.md` + `docs/adr/` record *boundaries and irreversible decisions*; `docs/pr_faq/` records *approved major bets (PR/FAQs, §3 Stage 2)*; `mise.toml` + `hk.pkl` *execute* the rules. If these documents disagree, stop and reconcile them — drift between them is itself a COVE defect.
+**Reading rule:** `FRAMEWORK.md` says *why* and *in what order*; `AGENTS.md` tells humans and AI agents *how, in this repo, right now*; `docs/architecture.md` + `docs/adr/` record *boundaries and irreversible decisions*; `docs/pr_faq/` records *approved major bets (PR/FAQs, [Stage 2 — Shaping](#stage-2--product-definition--risk-filtering-shaping))*; `mise.toml` + `hk.pkl` *execute* the rules. If these documents disagree, stop and reconcile them — drift between them is itself a COVE defect. References to this framework link by short section name, not bare numbers.
 
 > COVE's thesis: no off-the-shelf methodology covers problem-finding → production value. High-performing teams optimise for **speed of learning**: lightweight process, empowered teams, sharp problem framing, and engineering discipline made automatic by the repository — not by ceremony, estimation theatre, or heroic manual review.
 
@@ -9,7 +9,7 @@
 
 - **COVE** is the operating framework. This template repo — *Empirical Product Engineering eXperience (EPEX)* (`README.md:1`) — is COVE's **reference implementation**: a tech-agnostic base whose fixed infrastructure stays nearly identical across projects while a thin adapter layer plugs in each stack (`README.md:6-11`).
 - **Goal:** continuously convert validated customer problems into measured outcomes, with fast, reversible, observable delivery.
-- **Non-goals:** COVE is not Scrum-with-different-names, not a ticket factory, not Big Up Front Design, and not a licence to skip product validation because "engineering is fast now." AI assistance (§9) makes production of code cheap; it makes *understanding, boundaries, tests, and observability* the scarce assets.
+- **Non-goals:** COVE is not Scrum-with-different-names, not a ticket factory, not Big Up Front Design, and not a licence to skip product validation because "engineering is fast now." AI assistance ([AI Guardrails](#9-ai-assisted-development-guardrails-20252026-adaptation)) makes production of code cheap; it makes *understanding, boundaries, tests, and observability* the scarce assets.
 
 ## 1. First Principles (Canon → Operational Consequence)
 
@@ -41,7 +41,7 @@
 
 The workflow is a **finite state machine per bet**, not a linear pipeline: every state has an explicit
 exit guard, a loop-back edge when the guard fails, and a `killed` exit available at every decision.
-Dual-track (§2) applies *across* bets running in parallel; the lifecycle *within* one bet is sequential.
+Dual-track ([Operating Model](#2-operating-model-who-owns-value)) applies *across* bets running in parallel; the lifecycle *within* one bet is sequential.
 
 ```mermaid
 flowchart TD
@@ -69,13 +69,13 @@ Machine-readable form of the same model — implementable directly as GitHub Pro
 validation, and CI gates. `guard_type: human` = Product Trio decision recorded on the issue;
 `guard_type: automated` = CI/`mise` gate result; `guard_type: hybrid` = human decision on automated evidence.
 
-| State | Board status (§8) | Track | Exit guard | Guard fails → |
+| State | Board status ([Flow Governance](#8-flow-governance--cadence)) | Track | Exit guard | Guard fails → |
 |---|---|---|---|---|
 | `intake` | Inbox | Discovery | Outcome candidate linked on OST | — |
 | `discover` | Shaping / De-risking | Discovery | Sharp evidenced problem statement + named target outcome KPI + evidence links | stay in `discover`; or → `killed` |
 | `shape` | Ready | Discovery | PR/FAQ filed; appetite set (≤2w / 6w); Value, Usability, Feasibility, Viability each evidenced or explicitly accepted | → `discover` (re-frame) or reshape in place; or → `killed` |
 | `build` | In Progress (WIP limit) | Delivery | Slice merged behind flag via short-lived branch; deterministic tests added | stay in `build` |
-| `preview` | In Review / Preview | Delivery | Trio Value/Usability review passed **and** `mise run check:full && mise run test` green (§14) | → `build` |
+| `preview` | In Review / Preview | Delivery | Trio Value/Usability review passed **and** `mise run check:full && mise run test` green ([Definition of Done](#14-definitions-of-done)) | → `build` |
 | `ship` | Shipped & Measuring | Delivery | Deployed to `production` Environment; `test:smoke` green | → `build` (revert slice) |
 | `measure` | Shipped & Measuring | Delivery | Outcome KPI vs. OST prediction evaluated; DORA + outcome logged; OST updated | → `discover` (missed outcome) |
 | `next_bet` | Inbox | Discovery | Learnings written back to OST/PR-FAQ | — |
@@ -133,16 +133,16 @@ transitions:
 ### Stage 3 — Lean Execution & Engineering Discipline
 *Goal: flow + focus + architectural integrity, without process theatre.*
 - **Flow:** Kanban visualisation with hard WIP limits (default ≈1–2 active items per 2 engineers) inside fixed appetite cycles; **Cooldown** periods between cycles for debt, bugs, and architectural tidyings (Beck: structural change separated from behaviour).
-- **Trunk-Based Development:** short-lived branches (<1–2 days), merged to `main` daily, incomplete work hidden behind feature flags (§7). Long-lived branches are merge debt and are prohibited.
+- **Trunk-Based Development:** short-lived branches (<1–2 days), merged to `main` daily, incomplete work hidden behind feature flags ([Git & GitHub Rules](#7-git--github-operating-rules-trunk-based-development)). Long-lived branches are merge debt and are prohibited.
 - **TDD/test automation:** deterministic unit, integration, contract, and acceptance tests; watch-mode loop (`mise run test:watch`) for tight Red–Green–Refactor. Every behaviour change requires a deterministic automated test (`AGENTS.md:21`) — Dijkstra: tests evidence bugs, they never prove absence, so design/probe/observe accordingly.
-- **Design discipline:** Parnas information hiding, Ousterhout deep modules, Evans bounded contexts, Fowler refactoring in small steps. Cross-module dependencies require reading `docs/architecture.md` first (`AGENTS.md:11`); boundary changes require an ADR (§6).
+- **Design discipline:** Parnas information hiding, Ousterhout deep modules, Evans bounded contexts, Fowler refactoring in small steps. Cross-module dependencies require reading `docs/architecture.md` first (`AGENTS.md:11`); boundary changes require an ADR ([System of Record](#6-repository-as-system-of-record)).
 - **Pairing/mobbing:** selectively, on high-risk architecture, hard bugs, and onboarding — valuable, not dogmatic.
-- **Exit criteria per slice:** §14 Definition of Done.
+- **Exit criteria per slice:** [Definition of Done](#14-definitions-of-done).
 
 ### Stage 4 — Continuous Delivery, Measurement & Feedback
 *Goal: shipped ≠ valuable; verify.*
-- Fully automated CI/CD (§5, §7); preview environments give the trio live Value/Usability evidence *before* `main`.
-- Measure **DORA throughput+stability** (below, §10) *and* the Stage-1 outcome KPI. Feed telemetry/user evidence back into the OST; the next bet starts from learning, not from the old roadmap.
+- Fully automated CI/CD ([Automation Substrate](#5-the-automation-substrate-mise--hk-why-they-fit-cove), [Git & GitHub Rules](#7-git--github-operating-rules-trunk-based-development)); preview environments give the trio live Value/Usability evidence *before* `main`.
+- Measure **DORA throughput+stability** (see [Measurement](#10-measurement-delivery-health-outcomes-observability)) *and* the Stage-1 outcome KPI. Feed telemetry/user evidence back into the OST; the next bet starts from learning, not from the old roadmap.
 - **Failure handling:** revert the single squash commit, roll back via flag/deploy, incident-linked to the offending SHA. Recovery speed is a first-class metric.
 
 ## 4. Build-vs-Buy and Strategy Discipline
@@ -176,7 +176,7 @@ COVE's rule — *make the right behaviour automatic and the wrong behaviour hard
 | `mise run test:acceptance` | Full acceptance/contract/coverage (CI gate) | Defaults to `test`; projects override (`mise.toml:70-73`) |
 | `mise run build`, `deploy:preview`, `deploy:prod`, `test:smoke` | Artefact, ephemeral preview, production, post-deploy synthetic check | Fail-fast stubs until defined (`mise.toml:75-93`) |
 
-**Rules:** (1) Stack commands (`pnpm …`, `pytest …`) belong *inside* task definitions, never in docs/CI/agent instructions. (2) A stub that exits 1 is a guardrail, not a bug: **a repo whose `test`/`build` tasks are still stubs is not ready for real delivery** (§13). (3) Tool versions are pinned in `mise.toml` (`hk 2.16.0`, `gitleaks 8.24.0` today) — "works on my machine" is accidental complexity COVE refuses to pay for. (4) This is *Agent Experience* as much as DevEx: fast, predictable, stack-hidden verbs let agents orchestrate work without probing package managers (see §9). Brooks: `mise` removes accidental friction so teams can spend cognition on essential complexity.
+**Rules:** (1) Stack commands (`pnpm …`, `pytest …`) belong *inside* task definitions, never in docs/CI/agent instructions. (2) A stub that exits 1 is a guardrail, not a bug: **a repo whose `test`/`build` tasks are still stubs is not ready for real delivery** ([Instantiation](#13-instantiation-checklist-from-template-to-serious-development-work)). (3) Tool versions are pinned in `mise.toml` (`hk 2.16.0`, `gitleaks 8.24.0` today) — "works on my machine" is accidental complexity COVE refuses to pay for. (4) This is *Agent Experience* as much as DevEx: fast, predictable, stack-hidden verbs let agents orchestrate work without probing package managers (see [AI Guardrails](#9-ai-assisted-development-guardrails-20252026-adaptation)). Brooks: `mise` removes accidental friction so teams can spend cognition on essential complexity.
 
 ### 5.2 `hk` — quality gates as code, in two profiles
 `hk.pkl` (Pkl config amending `hk:/Config.pkl`, `hk.pkl:1-2`) declares gates once; `mise` verbs and CI invoke them. Two profiles are the whole point:
@@ -212,7 +212,7 @@ my-service/
 
 - **Fixed infrastructure** (rarely touched per project): devcontainer, `AGENTS.md`, CI workflows. **Adapter layer** (per project): `mise.toml` stack sections, `hk.pkl` stack steps (`README.md:9-10`). Changing the fixed layer changes COVE itself — do it via ADR, in the template, not per-repo drift.
 - **`AGENTS.md` is progressive disclosure, not a manual:** commands, boundaries, guardrails; everything else by link to `docs/`. Tool-specific rule files (`.cursorrules` etc.) that duplicate it are prohibited — they drift.
-- **Template status (honest inventory):** `docs/architecture.md`, `docs/adr/` (process + template), `docs/pr_faq/` (process + template), the three issue templates, `pull_request_template.md`, `CODEOWNERS`, `dependabot.yml`, the OST/workflow/instantiation docs, and `README.md`'s opinionated choices are complete *generic* artefacts for instantiation. What remains downstream is the stack adapter (`mise.toml`/`hk.pkl` stubs, §5.1), forge settings, and product wiring (§13.1, §13.4–13.5) — obligations to complete at instantiation, tracked in `docs/instantiation-checklist.md`. The `deploy:prod` task name is canonical and already reconciled with `cd-production.yml` in this template; verify it stays reconciled downstream (§13.2).
+- **Template status (honest inventory):** `docs/architecture.md`, `docs/adr/` (process + template), `docs/pr_faq/` (process + template), the three issue templates, `pull_request_template.md`, `CODEOWNERS`, `dependabot.yml`, the OST/workflow/instantiation docs, and `README.md`'s opinionated choices are complete *generic* artefacts for instantiation. What remains downstream is the stack adapter (`mise.toml`/`hk.pkl` stubs, [mise contract](#51-mise--the-task--toolchain-contract)), forge settings, and product wiring ([Adapter](#131-adapter), [Forge Settings](#134-forge-settings-outside-repo--verify-dont-assume)–[Product Wiring](#135-product-wiring)) — obligations to complete at instantiation, tracked in `docs/instantiation-checklist.md`. The `deploy:prod` task name is canonical and already reconciled with `cd-production.yml` in this template; verify it stays reconciled downstream ([Naming](#132-naming-reconciliation)).
 - Feature flags (OpenFeature-compatible provider of choice) with local override for tests/previews: incomplete work lives behind flags in production-invisible states; flag *removal* requires a PR linked to an ADR (`AGENTS.md:22`).
 
 ## 7. Git & GitHub Operating Rules (Trunk-Based Development)
@@ -239,7 +239,7 @@ Enforced in CI (`ci.yml:16-20`): spikes `spike/*`/`discovery/*` produce evidence
 
 ### 7.6 Production via named Environment
 
-`cd-production.yml` triggers on `push: main` into GitHub Environment `production` (never cancel an in-flight deploy), running `build → deploy → test:smoke`. The named Environment is also the DORA measurement anchor (§10) — counting green CI runs as deployments is prohibited self-deception.
+`cd-production.yml` triggers on `push: main` into GitHub Environment `production` (never cancel an in-flight deploy), running `build → deploy → test:smoke`. The named Environment is also the DORA measurement anchor ([Measurement](#10-measurement-delivery-health-outcomes-observability)) — counting green CI runs as deployments is prohibited self-deception.
 
 ## 8. Flow Governance & Cadence
 
@@ -273,7 +273,7 @@ The human role shifts to framing problems, curating contracts/boundaries, review
 
 ### 9.6 Observability is the durable asset (Majors et al.)
 
-When code is cheap and disposable, tests, specs, SLOs, and high-cardinality telemetry are what remain valuable. Every slice ships its instrumentation (§10).
+When code is cheap and disposable, tests, specs, SLOs, and high-cardinality telemetry are what remain valuable. Every slice ships its instrumentation ([Measurement](#10-measurement-delivery-health-outcomes-observability)).
 
 ## 10. Measurement: Delivery Health, Outcomes, Observability
 
@@ -315,11 +315,11 @@ Complete `docs/architecture.md` (2–4 module-boundary rules minimum), resolve t
 
 ### 13.4 Forge settings (outside repo — verify, don't assume)
 
-`main` Ruleset per §7, auto-delete branches, Merge Queue if volume warrants, `production` Environment + preview wiring, CODEOWNERS, Dependabot.
+`main` Ruleset per [Git & GitHub Rules](#7-git--github-operating-rules-trunk-based-development), auto-delete branches, Merge Queue if volume warrants, `production` Environment + preview wiring, CODEOWNERS, Dependabot.
 
 ### 13.5 Product wiring
 
-Name the trio, outcome KPI, OST location, flag provider + local override, preview provider, SLO/dashboard + incident-linking for DORA §10.
+Name the trio, outcome KPI, OST location, flag provider + local override, preview provider, SLO/dashboard + incident-linking for DORA, [Measurement](#10-measurement-delivery-health-outcomes-observability).
 
 ### 13.6 First bet
 
@@ -374,4 +374,4 @@ One pitch/PR-FAQ through Stages 1–2 before any delivery slice is marked Ready.
 - mise documentation (`mise.toml` configuration reference; URL as pinned in `mise.toml`) — https://mise.jdx.dev/configuration.html
 - mise environment directives (URL as pinned in `mise.toml`) — https://mise.jdx.dev/environments/#env-directives
 
-*Bibliographic note: every URL above was verified live on 2026-12-14 against the publisher/author/DOI page for the cited work. A few publisher pages (ACM Digital Library, Oxford Academic, O'Reilly) return HTTP 403 to automated bots while serving browsers normally; their URLs are the canonical DOI/publisher identifiers returned by those publishers' listings. Where this framework extends a source (e.g. tracking Rework Rate alongside DORA's four metrics), it says so in §10.*
+*Bibliographic note: every URL above was verified live on 2026-12-14 against the publisher/author/DOI page for the cited work. A few publisher pages (ACM Digital Library, Oxford Academic, O'Reilly) return HTTP 403 to automated bots while serving browsers normally; their URLs are the canonical DOI/publisher identifiers returned by those publishers' listings. Where this framework extends a source (e.g. tracking Rework Rate alongside DORA's four metrics), it says so in [Measurement](#10-measurement-delivery-health-outcomes-observability).*
